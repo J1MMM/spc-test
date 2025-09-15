@@ -43,12 +43,12 @@ export default function Footer() {
 
       <div className="container mx-auto px-4 md:px-6 py-12 md:py-16 relative z-10">
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div className="grid grid-cols md:grid-cols-4 gap-8 mb-8">
           {/* Brand Section */}
           <div className="md:col-span-1">
             <div className="flex items-center mb-4">
               <Image
-                src="/seal.svg"
+                src="/seal.png"
                 alt="City of San Pablo Logo"
                 width={64}
                 height={64}
