@@ -28,6 +28,7 @@ interface Ordinance {
   status: string;
   category: string;
   author: string;
+  [key: string]: unknown;
 }
 
 interface Resolution {
@@ -37,6 +38,7 @@ interface Resolution {
   status: string;
   category: string;
   urgency: string;
+  [key: string]: unknown;
 }
 
 interface ExecutiveOrder {
@@ -45,6 +47,7 @@ interface ExecutiveOrder {
   date: string;
   department: string;
   implementor: string;
+  [key: string]: unknown;
 }
 
 interface BidAward {
@@ -55,6 +58,7 @@ interface BidAward {
   winner: string;
   status: string;
   type: string;
+  [key: string]: unknown;
 }
 
 interface FinancialAid {
@@ -64,6 +68,7 @@ interface FinancialAid {
   purpose: string;
   dateReleased: string;
   status: string;
+  [key: string]: unknown;
 }
 // Sample data for different disclosure categories
 const ordinanceData: Ordinance[] = [
@@ -176,29 +181,22 @@ const financialAidData = [
 ];
 
 // Type for table column
-interface Column<T> {
+interface Column<T extends Record<string, unknown>> {
   header: string;
-  accessor?: keyof T;
-  render?: (row: T) => ReactNode;
-}
-
-// Type for filter options
-interface FilterOption {
-  value: string;
-  label: string;
-  key: string;
+  accessor: keyof T;
+  render?: (row: T) => React.ReactNode;
 }
 
 // Reusable Table Component
-interface DataTableProps<T> {
+interface DataTableProps<T extends Record<string, unknown>> {
   columns: Column<T>[];
   data: T[];
   searchable?: boolean;
   filterable?: boolean;
-  filterOptions?: FilterOption[];
+  filterOptions?: { key: keyof T; value: string; label: string }[];
 }
 
-function DataTable<T>({ 
+function DataTable<T extends Record<string, unknown>>({
   columns, 
   data, 
   searchable = false, 
@@ -209,14 +207,18 @@ function DataTable<T>({
   const [filterValue, setFilterValue] = useState<string>('');
 
   const filteredData = data.filter((item: T) => {
-    const matchesSearch = searchable ? 
-      Object.values(item).some(value => 
-        value.toString().toLowerCase().includes(searchTerm.toLowerCase())
-      ) : true;
-    
-    const matchesFilter = filterable && filterValue ? 
-      (item as any)[filterOptions.find(opt => opt.value === filterValue)?.key] === filterValue : true;
-    
+    const matchesSearch = searchable
+      ? Object.values(item).some(value =>
+          String(value).toLowerCase().includes(searchTerm.toLowerCase())
+        )
+      : true;
+
+    const filterKey = filterOptions.find(opt => opt.value === filterValue)?.key as keyof T | undefined;
+
+    const matchesFilter = filterable && filterValue && filterKey
+      ? String(item[filterKey]) === filterValue
+      : true;
+
     return matchesSearch && matchesFilter;
   });
 
@@ -271,7 +273,7 @@ function DataTable<T>({
               <tr key={rowIndex} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
                 {columns.map((column, colIndex) => (
                   <td key={colIndex} className="p-4 text-gray-700">
-                    {column.render ? column.render(row) : (row as any)[column.accessor]}
+                    {column.render ? column.render(row) : (row[column.accessor] as React.ReactNode)}
                   </td>
                 ))}
               </tr>
@@ -409,6 +411,7 @@ export default function FullDisclosurePage() {
     },
     {
       header: 'Actions',
+      accessor: 'id', // Provide a valid key from Ordinance, even if unused
       render: () => (
         <div className="flex space-x-2">
           <button className="p-1 text-emerald-600 hover:text-emerald-800">
@@ -455,6 +458,7 @@ export default function FullDisclosurePage() {
     },
     {
       header: 'Actions',
+      accessor: 'id', // Provide a valid key from Resolution, even if unused
       render: () => (
         <div className="flex space-x-2">
           <button className="p-1 text-emerald-600 hover:text-emerald-800">
@@ -480,6 +484,7 @@ export default function FullDisclosurePage() {
     { header: 'Implementor', accessor: 'implementor' },
     {
       header: 'Actions',
+      accessor: 'id', // Provide a valid key from ExecutiveOrder, even if unused
       render: () => (
         <div className="flex space-x-2">
           <button className="p-1 text-emerald-600 hover:text-emerald-800">
@@ -523,6 +528,7 @@ export default function FullDisclosurePage() {
     },
     {
       header: 'Actions',
+      accessor: 'id', // Provide a valid key from BidAward, even if unused
       render: () => (
         <div className="flex space-x-2">
           <button className="p-1 text-emerald-600 hover:text-emerald-800">
