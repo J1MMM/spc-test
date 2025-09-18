@@ -23,7 +23,12 @@ import InfoCard from "@/components/city-government/InfoCard";
 import BranchCard from "@/components/city-government/BranchCard";
 import ContactCard from "@/components/city-government/ContactCard";
 
-import { Stat, Branch, Department, Contact } from "@/components/city-government/types";
+import {
+  Stat,
+  Branch,
+  Department,
+  Contact,
+} from "@/components/city-government/types";
 
 /* -------------------- Data -------------------- */
 const cityStats: Stat[] = [
@@ -188,6 +193,7 @@ export default function CityGovernmentPage() {
         <SectionHeader
           title="Branches of Government"
           subtitle="Three co-equal branches working together for effective governance"
+          icon={undefined}
         />
         <div className="grid md:grid-cols-3 gap-8">
           {governmentBranches.map((branch, index) => (
@@ -201,6 +207,7 @@ export default function CityGovernmentPage() {
         <SectionHeader
           title="Key Departments"
           subtitle="Essential services delivered through various city departments"
+          icon={undefined}
         />
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {keyDepartments.map((dept, index) => (
@@ -210,32 +217,39 @@ export default function CityGovernmentPage() {
       </Section>
 
       {/* Achievements */}
-    <Section className="bg-gradient-to-r from-emerald-600 to-emerald-800 text-gray-100">
-    <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-white-900 mb-4">Recent Achievements</h2>
-        <p className="text-xl text-white-600">Recognition of our commitment to excellence in governance</p>
-      </div>
-    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {achievements.map((achievement, index) => (
-        <Card
-            key={index}
-            className="bg-gray-900/60 backdrop-blur-sm border border-gray-700 hover:bg-gray-800/80 transition-all duration-300"
-        >
-            <CardContent className="p-6 flex items-center space-x-3">
-            <div className="w-10 h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center">
-                <Award className="w-5 h-5 text-emerald-300" />
-            </div>
-            <p className="font-semibold text-gray-100">{achievement}</p>
-            </CardContent>
-        </Card>
-        ))}
-    </div>
-    </Section>
-
+      <Section className="bg-gradient-to-r from-emerald-600 to-emerald-800 text-gray-100">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-bold text-white-900 mb-4">
+            Recent Achievements
+          </h2>
+          <p className="text-xl text-white-600">
+            Recognition of our commitment to excellence in governance
+          </p>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {achievements.map((achievement, index) => (
+            <Card
+              key={index}
+              className="bg-gray-900/60 backdrop-blur-sm border border-gray-700 hover:bg-gray-800/80 transition-all duration-300"
+            >
+              <CardContent className="p-6 flex items-center space-x-3">
+                <div className="w-10 h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+                  <Award className="w-5 h-5 text-emerald-300" />
+                </div>
+                <p className="font-semibold text-gray-100">{achievement}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
 
       {/* Contact Information */}
       <Section className="bg-white/70 backdrop-blur-sm">
-        <SectionHeader title="Get in Touch" subtitle="We're here to serve you" />
+        <SectionHeader
+          title="Get in Touch"
+          subtitle="We're here to serve you"
+          icon={undefined}
+        />
         <div className="grid md:grid-cols-3 gap-8">
           {contacts.map((contact, index) => (
             <ContactCard key={index} contact={contact} />
