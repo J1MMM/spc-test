@@ -3,14 +3,21 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
+  const [isMobileAboutOpen, setIsMobileAboutOpen] = useState(false);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
+    setIsMobileAboutOpen(false); // Close about submenu when main menu toggles
+  };
+
+  const toggleMobileAbout = () => {
+    setIsMobileAboutOpen(!isMobileAboutOpen);
   };
 
   // Lock body scroll when menu is open
@@ -22,10 +29,40 @@ export default function Header() {
     }
   }, [isMenuOpen]);
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      if (!target.closest('.about-dropdown')) {
+        setIsAboutDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   const navItems = [
     { href: "/", label: "Home" },
     { href: "/news", label: "News" },
-    { href: "/about-us", label: "About Us" },
+    { 
+      href: "/about-us", 
+      label: "About Us",
+      hasDropdown: true,
+      subItems: [
+        {
+          label: "City Government",
+          href: "/about-us/city-government",
+          subItems: [
+            { label: "Local Officials", href: "/about-us/city-government/local-officials" },
+          ]
+        },
+        { label: "The History of San Pablo", href: "/about-us/history" },
+        { label: "Services", href: "/about-us/services" }
+      ]
+    },
     { href: "/disclosure-portal", label: "Disclosure Portal" },
     { href: "/forms", label: "Forms" },
   ];
@@ -45,7 +82,7 @@ export default function Header() {
             width={48}
             height={48}
           />
-          <span className="ml-2 text-2xl font-bold text-gray-900">
+          <span className="ml-2 text-md lg:text-2xl font-bold text-gray-900">
             City of San Pablo
           </span>
         </Link>
@@ -53,14 +90,69 @@ export default function Header() {
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex gap-6 items-center" role="navigation">
           {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium hover:text-primary-600 transition-colors text-gray-600"
-              prefetch={false}
-            >
-              {item.label}
-            </Link>
+            <div key={item.href} className="relative about-dropdown">
+              {item.hasDropdown ? (
+                <div className="relative">
+                  <button
+                    className="flex items-center text-sm font-medium hover:text-primary-600 transition-colors text-gray-600"
+                    onClick={() => setIsAboutDropdownOpen(!isAboutDropdownOpen)}
+                    onMouseEnter={() => setIsAboutDropdownOpen(true)}
+                  >
+                    {item.label}
+                    <ChevronDown className={`ml-1 h-4 w-4 transition-transform ${isAboutDropdownOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  
+                  {isAboutDropdownOpen && (
+                    <div 
+                      className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-100 py-2 z-50"
+                      onMouseEnter={() => setIsAboutDropdownOpen(true)}
+                      onMouseLeave={() => setIsAboutDropdownOpen(false)}
+                    >
+                      {item.subItems.map((subItem) => (
+                        <div key={subItem.href} className="relative group">
+                          <Link
+                            href={subItem.href}
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary-600 transition-colors"
+                            prefetch={false}
+                            onClick={() => setIsAboutDropdownOpen(false)}
+                          >
+                            {subItem.label}
+                            {subItem.subItems && (
+                              <ChevronDown className="inline ml-1 h-3 w-3 rotate-270" />
+                            )}
+                          </Link>
+                          
+                          {/* City Government Sub-submenu */}
+                          {subItem.subItems && (
+                            <div className="absolute left-full top-0 ml-1 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                              {subItem.subItems.map((subSubItem) => (
+                                <Link
+                                  key={subSubItem.href}
+                                  href={subSubItem.href}
+                                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary-600 transition-colors"
+                                  prefetch={false}
+                                  onClick={() => setIsAboutDropdownOpen(false)}
+                                >
+                                  {subSubItem.label}
+                                </Link>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  href={item.href}
+                  className="text-sm font-medium hover:text-primary-600 transition-colors text-gray-600"
+                  prefetch={false}
+                >
+                  {item.label}
+                </Link>
+              )}
+            </div>
           ))}
         </nav>
 
@@ -77,65 +169,74 @@ export default function Header() {
         </Button>
       </div>
 
-      {/* ---------------- */}
-      {/* OPTION 1: FULLSCREEN OVERLAY */}
-      {/* ---------------- */}
-      {/* <div
-        id="mobile-menu"
-        className={`lg:hidden fixed top-0 left-0 w-full h-full bg-white/95 backdrop-blur-sm transition-transform duration-300 ease-in-out ${
-          isMenuOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <div className="flex flex-col items-center justify-center h-full relative">
-          <Button
-            variant="ghost"
-            className="absolute top-6 right-6"
-            onClick={toggleMenu}
-          >
-            <X className="h-6 w-6" />
-            <span className="sr-only">Close menu</span>
-          </Button>
-          <nav className="flex flex-col gap-6 text-center" role="navigation">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-lg font-medium hover:text-primary-600 transition-colors text-gray-600"
-                prefetch={false}
-                onClick={toggleMenu}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </div> */}
-
-      {/* ---------------- */}
-      {/* OPTION 2: DROPDOWN MENU */}
-      {/* Uncomment this block if you prefer dropdown instead of fullscreen */}
-      {
+      {/* Mobile Navigation Menu */}
       <div
         id="mobile-menu"
-        className={`rounded-xs lg:hidden absolute top-18 lg:top-15 right-10 lg:right-5 w-xs lg:w-xl bg-white shadow-md transition-all duration-300 ease-in-out overflow-hidden ${
+        className={`rounded-lg lg:hidden absolute top-15 lg:top-15 right-5 lg:right-5 w-xs lg:w-xl bg-white shadow-md transition-all duration-300 ease-in-out overflow-hidden ${
           isMenuOpen ? "max-h-96" : "max-h-0"
         }`}
       >
-        <nav className="flex flex-col gap-4 p-6" role="navigation">
+        <nav className="flex flex-col gap-2 p-6" role="navigation">
           {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-base font-medium text-gray-600 hover:text-primary-600 transition-colors"
-              prefetch={false}
-              onClick={toggleMenu}
-            >
-              {item.label}
-            </Link>
+            <div key={item.href}>
+              {item.hasDropdown ? (
+                <div>
+                  <button
+                    className="flex items-center justify-between w-full text-sm lg:text-base font-medium text-gray-600 hover:text-primary-600 transition-colors py-2"
+                    onClick={toggleMobileAbout}
+                  >
+                    {item.label}
+                    <ChevronDown className={`h-4 w-4 transition-transform ${isMobileAboutOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  
+                  {isMobileAboutOpen && (
+                    <div className="pl-4 mt-2 space-y-2">
+                      {item.subItems.map((subItem) => (
+                        <div key={subItem.href}>
+                          <Link
+                            href={subItem.href}
+                            className="block text-sm text-gray-600 hover:text-primary-600 transition-colors py-1"
+                            prefetch={false}
+                            onClick={toggleMenu}
+                          >
+                            {subItem.label}
+                          </Link>
+                          
+                          {/* City Government sub-items in mobile */}
+                          {subItem.subItems && (
+                            <div className="pl-4 mt-1 space-y-1">
+                              {subItem.subItems.map((subSubItem) => (
+                                <Link
+                                  key={subSubItem.href}
+                                  href={subSubItem.href}
+                                  className="block text-xs text-gray-500 hover:text-primary-600 transition-colors py-1"
+                                  prefetch={false}
+                                  onClick={toggleMenu}
+                                >
+                                  {subSubItem.label}
+                                </Link>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  href={item.href}
+                  className="block text-sm lg:text-base font-medium text-gray-600 hover:text-primary-600 transition-colors py-2"
+                  prefetch={false}
+                  onClick={toggleMenu}
+                >
+                  {item.label}
+                </Link>
+              )}
+            </div>
           ))}
         </nav>
       </div>
-      }
     </header>
   );
 }
