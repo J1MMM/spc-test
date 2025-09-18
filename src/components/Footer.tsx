@@ -101,8 +101,7 @@ export default function Footer() {
               <span className="ml-2 text-2xl font-bold">City of San Pablo</span>
             </div>
             <p className="text-emerald-200 mb-4 text-sm leading-relaxed text-center md:text-left">
-              The all-in-one platform for pet groomers. Simplify your business
-              operations and focus on what you love most.
+              Efficient, transparent, and people-first governance.
             </p>
             <div className="flex space-x-4 justify-center md:justify-start">
               <SocialIcon><IconBrandFacebook className="w-6 h-6 text-white" /></SocialIcon>
