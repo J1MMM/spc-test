@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import HotlinesSidebar from "@/components/home/HotlinesSidebar";
 
 import "@/styles/global.css";
 
@@ -34,7 +35,8 @@ export default function RootLayout({children,}: Readonly<{children: React.ReactN
           disableTransitionOnChange
         >
           <Header/>
-          <main className="flex-1 pt-20">{children}</main>
+          <HotlinesSidebar />
+          <main className="flex-1">{children}</main>
           <Footer/>
         </ThemeProvider>
       </body>
