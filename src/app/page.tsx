@@ -115,7 +115,7 @@ export default function HomePage() {
 
 
       {/* Hero */}
-      <section className="w-full">
+      <section className="w-full mb-16">
         <div className="text-center -mt-8">
           <HomeCarousel />
         </div>
