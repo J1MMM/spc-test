@@ -4,7 +4,7 @@ import HomeCarousel from "@/components/sections/HomeCarousel";
 import ServiceCard from "@/components/sections/ServiceCard";
 import DateTime from "@/components/home/DateTime";
 import CalendarSection from "@/components/home/CalendarSection";
-import OrdinanceCard from "@/components/home/OrdinanceCard";
+// import OrdinanceCard from "@/components/home/OrdinanceCard";
 import NewsCard from "@/components/home/NewsCard";
 import EventsCard from "@/components/home/EventsCard";
 import { news } from "@/data/news"
@@ -60,26 +60,26 @@ const services = [
   },
 ];
 
-const ordinances = [
-  {
-    title: "Ordinance No. 2025-012",
-    description: "Enhanced Traffic Management System",
-    date: "September 15, 2025",
-    status: "Active"
-  },
-  {
-    title: "Ordinance No. 2025-011",
-    description: "Environmental Protection Guidelines",
-    date: "September 10, 2025",
-    status: "Active"
-  },
-  {
-    title: "Ordinance No. 2025-010",
-    description: "Business Operating Hours Regulation",
-    date: "September 5, 2025",
-    status: "Active"
-  }
-];
+// const ordinances = [
+//   {
+//     title: "Ordinance No. 2025-012",
+//     description: "Enhanced Traffic Management System",
+//     date: "September 15, 2025",
+//     status: "Active"
+//   },
+//   {
+//     title: "Ordinance No. 2025-011",
+//     description: "Environmental Protection Guidelines",
+//     date: "September 10, 2025",
+//     status: "Active"
+//   },
+//   {
+//     title: "Ordinance No. 2025-010",
+//     description: "Business Operating Hours Regulation",
+//     date: "September 5, 2025",
+//     status: "Active"
+//   }
+// ];
 
 const upcomingEvents = [
   {
@@ -153,7 +153,7 @@ export default function HomePage() {
       </section>
 
       {/* Ordinances */}
-      <section className="py-12 bg-white/50 backdrop-blur-sm">
+      {/* <section className="py-12 bg-white/50 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Latest Ordinances</h2>
@@ -163,7 +163,7 @@ export default function HomePage() {
             {ordinances.map((o, i) => <OrdinanceCard key={i} {...o} />)}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Events */}
       <section className="py-20 bg-white/70 backdrop-blur-sm">
