@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
 interface NewsCardProps {
+  id: string
   title: string;
   date: string;
   imageUrl: string;
@@ -10,7 +11,7 @@ interface NewsCardProps {
   category: string;
 }
 
-export default function NewsCard({ title, date, imageUrl, excerpt, category }: NewsCardProps) {
+export default function NewsCard({ id, title, date, imageUrl, excerpt, category }: NewsCardProps) {
   return (
     <article className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group hover:scale-105 h-full flex flex-col">
       {/* Image */}
@@ -42,7 +43,9 @@ export default function NewsCard({ title, date, imageUrl, excerpt, category }: N
         {/* Push button to bottom */}
         <div className="mt-auto">
           <Link
-            href="/news"
+            href={{
+              pathname: `/news/${id}`,
+            }}
             className="inline-flex items-center text-emerald-600 hover:text-emerald-800 font-semibold"
           >
             Read More

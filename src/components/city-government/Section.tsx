@@ -8,7 +8,7 @@ export default function Section({
   className?: string;
 }) {
   return (
-    <section className={`py-16 px-4 ${className}`}>
+    <section className={`py-12 px-4 ${className}`}>
       <div className="max-w-7xl mx-auto">{children}</div>
     </section>
   );

@@ -47,10 +47,10 @@ const SocialIcon = ({ children }: { children: React.ReactNode }) => (
 export default function Footer() {
   const cityLinks: FooterLink[] = [
     { href: "/", label: "Home" },
-    { href: "#pricing", label: "Pricing" },
-    { href: "#", label: "Integrations" },
-    { href: "#", label: "API" },
-    { href: "#", label: "Mobile App" },
+    { href: "/news", label: "News" },
+    { href: "/about-us", label: "About Us" },
+    { href: "/disclosure-portal", label: "Discloure Portal" },
+    { href: "/forms", label: "Forms" },
   ];
 
   const govLinks: FooterLink[] = [

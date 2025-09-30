@@ -60,6 +60,7 @@ export default function Header() {
           ]
         },
         { label: "The History of San Pablo", href: "/about-us/history" },
+        { label: "Mission and Visions", href: "/about-us/mission-vision"},
         { label: "Services", href: "/about-us/services" }
       ]
     },
