@@ -1,9 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
 interface NewsCardProps {
-  id: string
+  id: string;
   title: string;
   date: string;
   imageUrl: string;
@@ -11,17 +14,33 @@ interface NewsCardProps {
   category: string;
 }
 
-export default function NewsCard({ id, title, date, imageUrl, excerpt, category }: NewsCardProps) {
+export default function NewsCard({
+  id,
+  title,
+  date,
+  imageUrl,
+  excerpt,
+  category,
+}: NewsCardProps) {
+  const [imgSrc, setImgSrc] = useState(
+    imageUrl && imageUrl.trim() !== ""
+      ? imageUrl
+      : "https://placehold.co/500x300?text=No+Image"
+  );
+
   return (
     <article className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group hover:scale-105 h-full flex flex-col">
       {/* Image */}
       <div className="relative overflow-hidden">
         <Image
-          src={imageUrl}
-          alt={title}
+          src={imgSrc}
+          alt={title || "News Image"}
           className="w-full h-52 object-cover group-hover:scale-110 transition-transform duration-300"
           width={500}
           height={300}
+          onError={() =>
+            setImgSrc("https://placehold.co/500x300?text=No+Image")
+          }
         />
         <div className="absolute top-4 left-4">
           <span className="inline-block bg-emerald-600 text-white text-sm font-semibold px-4 py-2 rounded-full shadow-lg">
