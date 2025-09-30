@@ -6,8 +6,7 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   trailingSlash: true,
-  basePath:'/~s5govspbcty',
-  assetPrefix:'/~s5govspbcty/',
+  basePath:'',
 };
 
 
