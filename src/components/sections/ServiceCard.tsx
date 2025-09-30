@@ -13,10 +13,10 @@ export default function ServiceCard({ service }: { service: Service }) {
   return (
     <Link
       href={service.href}
-      className="block group focus:outline-none focus:ring-2 focus:ring-emerald-600 rounded-xl"
+      className="block group focus:outline-none focus:ring-2 focus:ring-emerald-600 rounded-xl h-full"
       aria-label={`Learn more about ${service.title}`}
     >
-      <Card className="bg-white rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all hover:border-emerald-200">
+      <Card className="h-full flex flex-col bg-white rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all hover:border-emerald-200">
         <CardHeader className="p-6 pb-0 flex flex-col items-center">
           <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
             <Icon
@@ -28,9 +28,12 @@ export default function ServiceCard({ service }: { service: Service }) {
             {service.title}
           </h3>
         </CardHeader>
-        <CardContent>
+
+        {/* This will expand and push footer down */}
+        <CardContent className="flex-grow flex items-center justify-center">
           <p className="text-gray-600 text-center">{service.description}</p>
         </CardContent>
+
         <CardFooter className="p-6 pt-0 flex justify-center">
           <div className="flex items-center text-emerald-600 font-medium group-hover:text-emerald-700">
             Learn More
