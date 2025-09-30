@@ -9,7 +9,6 @@ import {
   Award, 
   DollarSign,
   ChevronDown,
-  ChevronRight,
   Download,
   Eye,
   Calendar,
@@ -286,46 +285,6 @@ function DataTable<T extends Record<string, unknown>>({
         Showing {filteredData.length} of {data.length} entries
       </div>
     </div>
-  );
-}
-
-// Reusable Accordion Component
-interface AccordionSectionProps {
-  title: string;
-  icon: LucideIcon;
-  children: ReactNode;
-  defaultOpen?: boolean;
-}
-
-function AccordionSection({ title, icon: Icon, children, defaultOpen = false }: AccordionSectionProps) {
-  const [isOpen, setIsOpen] = useState<boolean>(defaultOpen);
-  
-  return (
-    <Card className="mb-4">
-      <CardHeader className="p-0">
-        <button 
-          onClick={() => setIsOpen(!isOpen)}
-          className="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors rounded-t-lg"
-        >
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
-              <Icon className="w-5 h-5 text-emerald-600" />
-            </div>
-            <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
-          </div>
-          {isOpen ? (
-            <ChevronDown className="w-5 h-5 text-gray-500" />
-          ) : (
-            <ChevronRight className="w-5 h-5 text-gray-500" />
-          )}
-        </button>
-      </CardHeader>
-      {isOpen && (
-        <CardContent className="px-6 pb-6">
-          {children}
-        </CardContent>
-      )}
-    </Card>
   );
 }
 

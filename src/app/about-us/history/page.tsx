@@ -1,37 +1,306 @@
-import React from "react";
-import { Card, CardContent } from "@/components/ui/card";
+"use client"
+
+import {useState, useEffect} from "react";
 import {
   Building2,
   MapPin,
-  Target,
   Eye,
-  Award,
-  Navigation,
   Mountain,
   BookOpen,
-  Star,
+  X,
 } from "lucide-react";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogClose,
+} from '@/components/ui/dialog';
 
-import Section from "@/components/city-government/Section";
-import SectionHeader from "@/components/city-government/SectionHeader";
+const ImageGallery = () => {
+  const [selectedImage, setSelectedImage] = useState<number | null>(null);
 
-type ServiceStandardProps = {
-  number: number;
-  text: string;
+  const images = [
+    {
+      url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
+      title: "San Pablo Landscape",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800",
+      title: "City View",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=800",
+      title: "Mountain Scenery",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800",
+      title: "Natural Beauty",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800",
+      title: "Greenery",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=800",
+      title: "Waterscape",
+    },
+  ];
+
+  return (
+    <>
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {images.map((image, index) => (
+          <div
+            key={index}
+            className="relative group cursor-pointer overflow-hidden rounded-xl shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+            style={{
+              gridRow: index === 0 ? "span 2" : "span 1",
+              aspectRatio: index === 0 ? "1/1" : "16/9",
+            }}
+            onClick={() => setSelectedImage(index)}
+          >
+            <Image
+              src={image.url}
+              alt={image.title}
+              className="w-full h-full object-cover"
+              width={600}
+              height={400}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div className="absolute bottom-4 left-4 text-white">
+                <p className="font-semibold">{image.title}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {selectedImage !== null && (
+        <div
+          className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4"
+          onClick={() => setSelectedImage(null)}
+        >
+          <Button
+            className="absolute top-4 right-4 text-white hover:text-emerald-400 transition-colors"
+            onClick={() => setSelectedImage(null)}
+          >
+            <X className="w-8 h-8" />
+          </Button>
+          <div className="max-w-6xl w-full" onClick={(e) => e.stopPropagation()}>
+            <Image
+              src={images[selectedImage].url}
+              alt={images[selectedImage].title}
+              className="w-full h-auto rounded-xl shadow-2xl"
+              width={1200} height={800}
+            />
+            <p className="text-white text-center mt-4 text-xl font-semibold">
+              {images[selectedImage].title}
+            </p>
+          </div>
+        </div>
+      )}
+    </>
+  );
 };
 
-const ServiceStandard = ({ number, text }: ServiceStandardProps) => (
-  <Card className="h-full hover:shadow-lg transition-all duration-300 group border-emerald-200/50">
-    <CardContent className="p-6">
-      <div className="flex items-start space-x-4">
-        <div className="w-8 h-8 bg-emerald-500 text-white rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 group-hover:scale-110 transition-transform">
-          {number}
-        </div>
-        <p className="text-gray-700 leading-relaxed">{text}</p>
+interface Lake {
+  name: string;
+  description: string;
+  image: string;
+}
+
+const SevenLakesCarousel = () => {
+  const [selectedLake, setSelectedLake] = useState<Lake | null>(null);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const lakes: Lake[] = [
+    {
+      name: "Sampaloc Lake",
+      description: "The largest and most popular of the seven lakes, perfect for water activities and scenic views.",
+      image: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/public/assets/seven-lakes/lakesampaloc00-ssdiaries.jpg",
+    },
+    {
+      name: "Palakpakin Lake",
+      description: "A serene lake surrounded by lush vegetation, ideal for peaceful retreats.",
+      image: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/public/assets/seven-lakes/lake_palakpakin01ss_diaries.jpg",
+    },
+    {
+      name: "Mohicap Lake",
+      description: "Known for its crystal-clear waters and tranquil atmosphere.",
+      image: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/public/assets/seven-lakes/lake_mohicap14-ssd.jpg",
+    },
+    {
+      name: "Yambo Lake",
+      description: "A picturesque lake offering stunning views and fishing opportunities.",
+      image: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/public/assets/seven-lakes/lake_yambo20mod-crop-ssdiaries.jpg",
+    },
+    {
+      name: "Pandin Lake",
+      description: "Famous for its bamboo raft rides and pristine natural beauty.",
+      image: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/public/assets/seven-lakes/lakepandin-rev02-ssdiaries.jpg",
+    },
+    {
+      name: "Calibato Lake",
+      description: "A hidden gem with calm waters perfect for kayaking and nature walks.",
+      image: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/public/assets/seven-lakes/lake_calibato01mod-ssdiaries.jpg",
+    },
+    {
+      name: "Bunot Lake",
+      description: "The smallest but most charming lake, surrounded by verdant landscapes.",
+      image: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/public/assets/seven-lakes/lakebunot_rev02-ssdiaries.jpg",
+    },
+  ];
+
+  // Device orientation for mobile parallax
+  useEffect(() => {
+    const handleDeviceOrientation = (event: DeviceOrientationEvent) => {
+      if (event.beta !== null && event.gamma !== null) {
+        setTilt({
+          x: Math.max(-15, Math.min(15, event.gamma / 2)),
+          y: Math.max(-15, Math.min(15, event.beta / 2))
+        });
+      }
+    };
+
+    if (typeof window !== 'undefined' && window.DeviceOrientationEvent) {
+      window.addEventListener('deviceorientation', handleDeviceOrientation);
+    }
+
+    return () => {
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('deviceorientation', handleDeviceOrientation);
+      }
+    };
+  }, []);
+
+  // Mouse move handler for parallax effect
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+    const y = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+    setMousePosition({ x: x * 20, y: y * 20 });
+  };
+
+  // Mouse leave handler to reset position
+  const handleMouseLeave = () => {
+    setMousePosition({ x: 0, y: 0 });
+  };
+
+  return (
+    <div className="w-full max-w-6xl mx-auto px-4">
+      <Carousel className="w-full">
+        <CarouselContent>
+          {lakes.map((lake, index) => (
+            <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+              <div className="p-1">
+                <div 
+                  className="cursor-pointer hover:shadow-xl transition-all duration-300 overflow-hidden rounded-xl group"
+                  onClick={() => setSelectedLake(lake)}
+                >
+                  <div className="relative w-full h-64 overflow-hidden rounded-xl">
+                    <Image
+                      src={lake.image}
+                      alt={lake.name}
+                      fill
+                      className="object-cover transform group-hover:scale-110 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
+                      <h3 className="text-xl font-bold">{lake.name}</h3>
+                      <p className="text-sm text-emerald-100 mt-1 line-clamp-2">
+                        {lake.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="bg-white/90 hover:bg-emerald-500 hover:text-white" />
+        <CarouselNext className="bg-white/90 hover:bg-emerald-500 hover:text-white" />
+      </Carousel>
+
+      <Dialog open={selectedLake !== null} onOpenChange={() => setSelectedLake(null)}>
+        <DialogContent 
+          className="max-w-7xl w-[95vw] h-[90vh] max-h-[90vh] p-0 overflow-hidden"
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+        >
+          {selectedLake && (
+            <div className="h-full flex flex-col">
+              {/* Parallax Image Section */}
+              <div 
+                className="relative w-full h-2/3 overflow-hidden"
+                style={{
+                  transform: `perspective(1000px) rotateY(${mousePosition.x || tilt.x}deg) rotateX(${-(mousePosition.y || tilt.y)}deg)`,
+                  transition: 'transform 0.1s ease-out'
+                }}
+              >
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    transform: `scale(1.1) translate(${(mousePosition.x || tilt.x) * -0.5}px, ${(mousePosition.y || tilt.y) * -0.5}px)`,
+                    transition: 'transform 0.1s ease-out'
+                  }}
+                >
+                  <Image
+                    src={selectedLake.image}
+                    alt={selectedLake.name}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div 
+                  className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
+                  style={{
+                    transform: `translate(${(mousePosition.x || tilt.x) * -0.3}px, ${(mousePosition.y || tilt.y) * -0.3}px)`,
+                    transition: 'transform 0.1s ease-out'
+                  }}
+                />
+              </div>
+              
+              {/* Content Section */}
+              <div className="flex-1 p-8 flex flex-col justify-center overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle className="text-4xl md:text-5xl font-bold text-emerald-800">
+                    {selectedLake.name}
+                  </DialogTitle>
+                  <DialogDescription className="text-gray-700 text-xl leading-relaxed pt-4">
+                    {selectedLake.description}
+                  </DialogDescription>
+                </DialogHeader>
+              </div>
+            </div>
+          )}
+          <DialogClose className="absolute top-4 right-4 text-white hover:text-emerald-400 transition-colors"/>  
+        </DialogContent>
+      </Dialog>
+
+      <div className="mt-8 text-center space-y-2">
+        <p className="text-sm text-gray-600">
+          <span className="font-semibold">Photo Credits:</span> All images courtesy of SS Diaries
+        </p>
+        <p className="text-xs text-gray-500 max-w-2xl mx-auto">
+          <span className="font-semibold">Disclaimer:</span> The information provided about the Seven Lakes is for general informational purposes only. 
+          Conditions, accessibility, and activities may vary. Please verify current details before planning your visit.
+        </p>
       </div>
-    </CardContent>
-  </Card>
-);
+    </div>
+  );
+};
 
 const NeighboringMunicipalities = () => {
   const municipalities = [
@@ -80,31 +349,6 @@ const NeighboringMunicipalities = () => {
 };
 
 export default function SanPabloCityInfoPage() {
-  const serviceStandards = [
-    "When we go to work, we will come in complete uniform and display our identification cards.",
-    "We will greet our clients with a sincere smile.",
-    "When you enter in our office premises, we will introduce ourselves to you so that you can address us back in an appropriate manner.",
-    "We will attend our clients' inquiries within three (3) minutes.",
-    "Appropriate action will immediately follow your queries and you will be referred accordingly.",
-    "We will make you comfortable inside our facilities while you wait for your service request.",
-    "Express/special lanes are provided for Senior Citizens, pregnant women and People with Disability.",
-    "We will teach the clients, needed requirements that can expedite their service request.",
-    "We will promptly return your denied request and explain to you the reason for such, which in turn will allow us to reprocess it.",
-    "Our service stations will be properly labeled that will include our organizational chart and service flow chart.",
-    "Directional signs will be displayed conspicuously as guide so that you can establish familiarity with our workplace.",
-    "Information and complaint desk is at your service in strategic locations.",
-    "An information and hotline service is available 24/7 for anyone who has queries.",
-    "No noon-break policy is followed and we are to serve beyond office hours if needed.",
-    "A satisfied client is our happiness in the government service.",
-  ];
-
-  const strategicDirections = [
-    "Existing policies of the city/agency have to be reviewed and revisited by the implementing office.",
-    "Implementation of recruitment, selection and promotion plan, along with the performance management plan, learning and development strategy and rewards and recognition policies have to be strictly observed by the city and to be upheld by the city's implementing officials/officers at all times.",
-    "Monitor day-to-day activities of all employees.",
-    "Public service has to be the top most priority of all employees.",
-  ];
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-emerald-50/30">
       {/* Hero Section */}
@@ -126,150 +370,84 @@ export default function SanPabloCityInfoPage() {
         </div>
       </section>
 
-      {/* Mission */}
-      <Section className="-mt-8 relative z-10">
-        <Card className="bg-white/80 backdrop-blur-sm border border-emerald-200/30 shadow-xl">
-          <CardContent className="p-12">
-            <div className="text-center">
-              <div className="inline-flex items-center justify-center w-20 h-20 bg-emerald-500/10 rounded-2xl mb-8">
-                <Target className="w-10 h-10 text-emerald-600" />
-              </div>
-              <h2 className="text-4xl font-bold text-gray-900 mb-8">MISSION</h2>
-              <p className="text-xl text-gray-700 leading-relaxed max-w-4xl mx-auto">
-                TO LIFT UP THE QUALITY OF LIFE OF SAN PABLEÑOS THROUGH EFFECTIVE AND 
-                EFFICIENT DELIVERY OF PUBLIC SERVICE IN PARTNERSHIP WITH THE PRIVATE SECTOR.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      </Section>
-
-      {/* Vision */}
-      <Section className="bg-white/50 backdrop-blur-sm">
-        <Card className="bg-gradient-to-r from-emerald-600 to-emerald-800 text-white shadow-xl">
-          <CardContent className="p-12">
-            <div className="text-center">
-              <div className="inline-flex items-center justify-center w-20 h-20 bg-white/20 rounded-2xl mb-8">
-                <Eye className="w-10 h-10 text-white" />
-              </div>
-              <h2 className="text-4xl font-bold mb-8">VISION</h2>
-              <p className="text-xl text-emerald-100 leading-relaxed max-w-4xl mx-auto">
-                SAN PABLO, THE CITY OF SEVEN LAKES - PREMIER TOURIST DESTINATION, 
-                LIGHT INDUSTRIAL AND EDUCATION HUB IN CALABARZON, COMMITTED TO 
-                GOOD GOVERNANCE AND SUSTAINABLE DEVELOPMENT.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      </Section>
-
-      {/* 15-Point Service Standards */}
-      <Section>
-        <SectionHeader
-          title="Our 15-Point Service Standards for Clients"
-          subtitle="Our commitment to excellence in public service delivery"
-          icon={<Star />}
-        />
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {serviceStandards.map((standard, index) => (
-            <ServiceStandard
-              key={index}
-              number={index + 1}
-              text={standard}
-            />
-          ))}
-        </div>
-      </Section>
-
-      {/* Performance Appearance / Agency Mandate */}
-      <Section className="bg-white/70 backdrop-blur-sm">
-        <Card className="shadow-lg border-emerald-200/50">
-          <CardContent className="p-10">
-            <div className="text-center mb-8">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-emerald-500/10 rounded-2xl mb-6">
-                <Award className="w-8 h-8 text-emerald-600" />
-              </div>
-              <h2 className="text-3xl font-bold text-gray-900">
-                PERFORMANCE APPEARANCE / AGENCY MANDATE
-              </h2>
-            </div>
-            <p className="text-lg text-gray-700 leading-relaxed text-center max-w-5xl mx-auto">
-              All employees both rank and file and personnel holding key positions in different 
-              departments of the local government are mandated to deliver quality service through 
-              the implementation of its programs to make them efficient and sustainable that have 
-              been developed in partnership with the private sector.
-            </p>
-          </CardContent>
-        </Card>
-      </Section>
-
-      {/* Strategic Directions */}
-      <Section>
-        <SectionHeader
-          title="Strategic Directions"
-          subtitle="These directions can be realized by strictly following:"
-          icon={<Navigation />}
-        />
-        <div className="grid gap-6">
-          {strategicDirections.map((direction, index) => (
-            <Card key={index} className="hover:shadow-lg transition-all duration-300 border-emerald-200/50">
-              <CardContent className="p-6">
-                <div className="flex items-start space-x-4">
-                  <div className="w-8 h-8 bg-emerald-500 text-white rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">
-                    {index + 1}
-                  </div>
-                  <p className="text-gray-700 leading-relaxed text-lg">{direction}</p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </Section>
-
       {/* City Location */}
-      <Section className="bg-gradient-to-r from-emerald-600 to-emerald-800 text-white">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-white/20 rounded-2xl mb-8">
-            <MapPin className="w-10 h-10 text-white" />
+      <section className="py-16 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-emerald-100 rounded-2xl mb-6">
+              <MapPin className="w-10 h-10 text-emerald-700" />
+            </div>
+            <h2 className="text-4xl font-bold mb-6">CITY LOCATION</h2>
           </div>
-          <h2 className="text-4xl font-bold mb-6">CITY LOCATION</h2>
-        </div>
-        <Card className="bg-white/10 backdrop-blur-sm border border-white/20">
-          <CardContent className="p-8">
-            <p className="text-emerald-100 leading-relaxed text-lg">
+          <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-8">
+            <p className="text-gray-700 leading-relaxed text-lg">
               San Pablo City is located at the Southern tip of the Province of Laguna in the island of Luzon 
-              at geographical coordinates, 14° 4&#39; north latitude and 121° 19&#39; east longitude. It is bounded by 
+              at geographical coordinates, 14° 4&apos; north latitude and 121° 19&apos; east longitude. It is bounded by 
               6 municipalities and 1 city namely Calauan, Laguna in the northwest; Nagcarlan, Laguna in the northeast; 
               Alaminos, Laguna in the west; Rizal, Laguna in the east; Lipa City, Batangas in the southeastern tip; 
               and the municipalities of Tiaong and Dolores, Quezon in the south. All adjoining municipalities and city 
               have entry points making San Pablo accessible from virtually all directions.
             </p>
-            <p className="text-emerald-100 leading-relaxed text-lg mt-4">
+            <p className="text-gray-700 leading-relaxed text-lg mt-4">
               Kilometerage distance from the National Capital Region is about 82 kilometers and located southwesterly of Manila.
             </p>
-          </CardContent>
-        </Card>
-      </Section>
+          </div>
+        </div>
+      </section>
+
+      {/* Image Gallery */}
+      <section className="py-16 px-4 bg-white/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-emerald-100 rounded-2xl mb-6">
+              <Eye className="w-10 h-10 text-emerald-700" />
+            </div>
+            <h2 className="text-4xl font-bold mb-4">Discover San Pablo City</h2>
+            <p className="text-gray-600 text-lg">A visual journey through our beautiful city</p>
+          </div>
+          <ImageGallery />
+        </div>
+      </section>
+
+      {/* Seven Lakes Carousel */}
+      <section className="py-16 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-emerald-100 rounded-2xl mb-6">
+              <Mountain className="w-10 h-10 text-emerald-700" />
+            </div>
+            <h2 className="text-4xl font-bold mb-4">The City of Seven Lakes</h2>
+            <p className="text-gray-600 text-lg">Explore the natural wonders that define our city</p>
+          </div>
+          <SevenLakesCarousel />
+        </div>
+      </section>
 
       {/* Distance Table */}
-      <Section className="bg-white/70 backdrop-blur-sm">
-        <SectionHeader
-          title="Approximate Distance of Neighboring Municipalities"
-          subtitle="Accessibility from all directions"
-          icon={<MapPin />}
-        />
-        <NeighboringMunicipalities />
-      </Section>
+      <section className="py-16 px-4 bg-white/70">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-emerald-100 rounded-2xl mb-6">
+              <MapPin className="w-10 h-10 text-emerald-700" />
+            </div>
+            <h2 className="text-4xl font-bold mb-4">Neighboring Municipalities</h2>
+            <p className="text-gray-600 text-lg">Accessibility from all directions</p>
+          </div>
+          <NeighboringMunicipalities />
+        </div>
+      </section>
 
-      {/* Geography and Topology */}
-      <Section>
-        <SectionHeader
-          title="Geography and Topology"
-          subtitle="The City of Seven Lakes"
-          icon={<Mountain />}
-        />
-        <Card className="shadow-lg border-emerald-200/50">
-          <CardContent className="p-8">
+      {/* Geography */}
+      <section className="py-16 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-emerald-100 rounded-2xl mb-6">
+              <Mountain className="w-10 h-10 text-emerald-700" />
+            </div>
+            <h2 className="text-4xl font-bold mb-4">Geography and Topology</h2>
+            <p className="text-gray-600 text-lg">The City of Seven Lakes</p>
+          </div>
+          <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-8">
             <p className="text-gray-700 leading-relaxed text-lg mb-6">
               San Pablo City also known as the City of Seven Lakes is located at geographical coordinates 
               14°4&#39; north latitude and 121° east longitude. It is about 87 km south-southwest of the City of Manila 
@@ -288,20 +466,22 @@ export default function SanPabloCityInfoPage() {
                 77.16% of which is devoted to crop production.
               </p>
             </div>
-          </CardContent>
-        </Card>
-      </Section>
+          </div>
+        </div>
+      </section>
 
       {/* History */}
-      <Section className="bg-white/50 backdrop-blur-sm">
-        <SectionHeader
-          title="History of San Pablo City"
-          subtitle="From Sampalok village to a chartered city"
-          icon={<BookOpen />}
-        />
-        <div className="grid lg:grid-cols-2 gap-8">
-          <Card className="shadow-lg border-emerald-200/50">
-            <CardContent className="p-8">
+      <section className="py-16 px-4 bg-white/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-emerald-100 rounded-2xl mb-6">
+              <BookOpen className="w-10 h-10 text-emerald-700" />
+            </div>
+            <h2 className="text-4xl font-bold mb-4">History of San Pablo City</h2>
+            <p className="text-gray-600 text-lg">From Sampalok village to a chartered city</p>
+          </div>
+          <div className="grid lg:grid-cols-2 gap-8 mb-8">
+            <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-8">
               <h3 className="text-xl font-bold text-emerald-800 mb-4">Early History</h3>
               <p className="text-gray-700 leading-relaxed mb-4">
                 The earliest historical record of the City of San Pablo dates back to pre-Spanish times when 
@@ -313,11 +493,9 @@ export default function SanPabloCityInfoPage() {
                 San Pablo was known as &quot;Sampalok village&quot; before the coming of the Spaniards, because of 
                 the dominant tamarind trees in this area. It was a village of Bay, Laguna.
               </p>
-            </CardContent>
-          </Card>
+            </div>
 
-          <Card className="shadow-lg border-emerald-200/50">
-            <CardContent className="p-8">
+            <div className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-8">
               <h3 className="text-xl font-bold text-emerald-800 mb-4">City Charter</h3>
               <p className="text-gray-700 leading-relaxed mb-4">
                 In 1899, a Municipal Government was established with Inocente Martinez as Municipal President 
@@ -328,12 +506,10 @@ export default function SanPabloCityInfoPage() {
                 The bill became known as the City Charter of San Pablo or Commonwealth Act No. 520. 
                 The City was inaugurated on March 30, 1941 with Dr. Potenciano Malvar as the appointed City Mayor.
               </p>
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+          </div>
 
-        <Card className="mt-8 bg-gradient-to-r from-emerald-600 to-emerald-800 text-white shadow-xl">
-          <CardContent className="p-8">
+          <div className="bg-gradient-to-r from-emerald-600 to-emerald-800 rounded-2xl shadow-xl text-white p-8">
             <h3 className="text-xl font-bold mb-4">Spanish Period</h3>
             <p className="text-emerald-100 leading-relaxed mb-4">
               In 1571, Spaniards came to the village of Sampalok under Capitan Juan de Salcedo. 
@@ -345,9 +521,9 @@ export default function SanPabloCityInfoPage() {
               San Pablo de los Montes (St. Paul of the Mountains) in honor of its patron, St. Paul the First Hermit. 
               It was placed under the cabecera of Pagsanjan, with Bartolome Maghayin as first gobernadorcillo in 1648.
             </p>
-          </CardContent>
-        </Card>
-      </Section>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

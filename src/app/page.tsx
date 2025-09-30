@@ -1,4 +1,4 @@
-"use client"  
+"use client"
 import { FileText, Users, Building, Car, Briefcase, Heart, GraduationCap, Shield, MapPin } from "lucide-react";
 import HomeCarousel from "@/components/sections/HomeCarousel";
 import ServiceCard from "@/components/sections/ServiceCard";
@@ -7,6 +7,7 @@ import CalendarSection from "@/components/home/CalendarSection";
 import OrdinanceCard from "@/components/home/OrdinanceCard";
 import NewsCard from "@/components/home/NewsCard";
 import EventsCard from "@/components/home/EventsCard";
+import { news } from "@/data/news"
 
 const services = [
   {
@@ -56,33 +57,6 @@ const services = [
     title: "Public Safety",
     description: "Emergency services and community safety",
     href: "#safety",
-  },
-];
-
-const news = [
-  {
-    date: "September 10, 2025",
-    title: "New Digital Services Portal Launched",
-    imageUrl: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    excerpt: "Citizens can now access more government services online through our enhanced digital platform.",
-    category: "Technology",
-    readTime: "2 min read"
-  },
-  {
-    date: "September 8, 2025",
-    title: "Seven Lakes Festival 2025 Announcement",
-    imageUrl: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    excerpt: "Annual celebration of San Pablo's natural heritage scheduled for October 15-17, 2025.",
-    category: "Events",
-    readTime: "3 min read"
-  },
-  {
-    date: "September 5, 2025",
-    title: "Infrastructure Development Update",
-    imageUrl: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    excerpt: "Major road improvements and public facilities upgrades underway across the city.",
-    category: "Infrastructure",
-    readTime: "4 min read"
   },
 ];
 
@@ -163,7 +137,7 @@ export default function HomePage() {
         </div>
       </section>
 
-    {/* News */}
+      {/* News */}
       <section id="news" className="py-20 bg-gradient-to-r from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
@@ -171,12 +145,14 @@ export default function HomePage() {
             <p className="text-xl text-gray-600">Stay informed with the latest developments and initiatives</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {news.map((n, i) => <NewsCard key={i} {...n} />)}
+            {news.slice(0, 3).map((n, i) => (
+              <NewsCard key={i} {...n} />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Ordinances */} 
+      {/* Ordinances */}
       <section className="py-12 bg-white/50 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">

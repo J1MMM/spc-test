@@ -9,19 +9,21 @@ import { Button } from "@/components/ui/button";
 
 export default function FormsPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header Section */}
-      <section className="bg-gradient-to-br from-green-600 to-green-700 py-16 pt-40">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <Scale className="mx-auto h-16 w-16 text-white mb-6" />
-            <h1 className="text-4xl font-bold text-white mb-4">Downloadable Forms</h1>
-            <p className="text-xl text-green-100 max-w-2xl mx-auto">
-              Public Forms & Documents – City of San Pablo (or your City) aligned with major offices
-            </p>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-emerald-50/30">
+      <section className="relative py-20 pt-40 px-4 bg-gradient-to-r from-emerald-600 to-emerald-800 text-white overflow-hidden">
+        <div className="relative max-w-7xl mx-auto text-center">
+          <div className="inline-flex items-center px-4 py-2 bg-white/20 rounded-full text-sm font-medium mb-6">
+            <Scale className="w-4 h-4 mr-2" />
+            Forms Hub
           </div>
+          <h1 className="text-5xl md:text-6xl font-bold mb-6">
+            Downloadables Form
+          </h1>
+          <p className="text-xl text-emerald-100 max-w-3xl mx-auto">
+              Public Forms & Documents – City of San Pablo aligned with major offices
+          </p>
         </div>
-      </section>
+        </section>
 
       {/* Content Section */}
       <section className="py-16">
@@ -174,7 +176,7 @@ export default function FormsPage() {
             {/* Footer Note */}
             <div className="mt-8 border-t border-gray-200 pt-6">
               <p className="text-sm text-gray-600 text-center mb-2">
-                All forms are official documents of the City Government of San Pablo / relevant LGU.
+                All forms are official documents of the City Government of San Pablo.
               </p>
               <p className="text-xs text-gray-500 text-center">
                 For queries, please contact the respective office.
