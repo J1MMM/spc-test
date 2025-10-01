@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Phone, AlertCircle, Heart, Shield } from "lucide-react";
 
 const hotlines = [
@@ -7,15 +7,32 @@ const hotlines = [
   { label: "City Hall Main", number: "(049) 562-1234", icon: Phone },
   { label: "Health Services", number: "(049) 562-5678", icon: Heart },
   { label: "Public Safety", number: "(049) 562-9012", icon: Shield },
+  { label: "Fire Department", number: "(049) 562-4321", icon: Shield },
+  { label: "Police HQ", number: "(049) 562-8765", icon: Shield },
 ];
 
 export default function HotlinesSidebar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Detect if device is mobile
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   return (
-    <div className="fixed right-0 top-1/2 transform -translate-y-1/2 z-50">
+    <div
+      className="fixed right-0 top-2/3 transform -translate-y-1/2 z-50"
+      // keep open when hovering anywhere in the wrapper (button OR hotlines list)
+      onMouseEnter={() => !isMobile && setIsOpen(true)}
+      onMouseLeave={() => !isMobile && setIsOpen(false)}
+    >
+      {/* Toggle button */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => isMobile && setIsOpen(!isOpen)} // tap only for mobile
         className="bg-red-600 hover:bg-red-700 text-white p-3 shadow-lg 
           transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-red-300
           rounded-l-full"
@@ -28,6 +45,7 @@ export default function HotlinesSidebar() {
         />
       </button>
 
+      {/* Hotline list */}
       <div
         className={`
           absolute right-12 top-1/2 transform -translate-y-1/2
@@ -40,15 +58,16 @@ export default function HotlinesSidebar() {
           }
         `}
       >
-        <div className="p-4 min-w-[220px]">
+        <div className="p-4 min-w-[220px] max-h-[300px] overflow-y-auto">
           <h3 className="text-sm font-semibold text-gray-900 mb-3 text-center">
             Emergency Hotlines
           </h3>
           {hotlines.map((hotline, index) => (
-            <div
+            <a
               key={index}
+              href={`tel:${hotline.number.replace(/[^0-9+]/g, "")}`} // makes numbers clickable on mobile
               className={`
-                flex items-center space-x-3 p-3 rounded-lg mb-2 transition-all hover:scale-105
+                flex items-center space-x-3 p-3 rounded-lg mb-2 transition-all hover:scale-105 cursor-pointer
                 ${
                   hotline.urgent
                     ? "bg-red-50 border border-red-200"
@@ -71,12 +90,12 @@ export default function HotlinesSidebar() {
                   {hotline.number}
                 </div>
               </div>
-            </div>
+            </a>
           ))}
         </div>
         <div className="px-4 pb-3">
           <div className="text-xs text-gray-400 text-center">
-            Click phone icon to close
+            {isMobile ? "Tap phone icon to close" : "Hover away to close"}
           </div>
         </div>
       </div>

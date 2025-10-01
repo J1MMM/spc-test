@@ -1,7 +1,7 @@
 "use client"
 import { MapPin } from "lucide-react"
 
-import HomeCarousel from "@/components/sections/HomeCarousel";
+import HomeCarousel from "@/components/home/HomeCarousel";
 import DateTime from "@/components/home/DateTime";
 import CalendarSection from "@/components/home/CalendarSection";
 // import OrdinanceCard from "@/components/home/OrdinanceCard";

@@ -160,26 +160,7 @@ export default function HomeCarousel() {
             <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
           </CarouselNext>
 
-          {/* Indicators */}
-          <div className="absolute bottom-2 sm:bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-10">
-            <div className="flex space-x-1.5 sm:space-x-2 bg-white/20 backdrop-blur-sm rounded-full px-2 py-1.5 sm:px-3 sm:py-2">
-              {carouselImages.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => api?.scrollTo(index)}
-                  className={`
-                    h-1.5 sm:h-2 rounded-full transition-all duration-300
-                    ${
-                      index === currentSlide
-                        ? "bg-gradient-to-r from-emerald-500 to-teal-500 w-4 sm:w-6 md:w-8"
-                        : "bg-white/60 hover:bg-white/80 w-1.5 sm:w-2 md:w-3"
-                    }
-                  `}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
-            </div>
-          </div>
+
 
           {/* Autoplay control */}
           <div className="absolute top-2 sm:top-4 right-2 sm:right-4 z-10">
@@ -199,6 +180,23 @@ export default function HomeCarousel() {
             </button>
           </div>
         </Carousel>
+        <div className="flex justify-center mt-6">
+          <div className="flex space-x-2 bg-emerald-500/20 backdrop-blur-md rounded-full px-3 py-2 shadow-md border border-emerald-500/30">
+            {carouselImages.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => api?.scrollTo(index)}
+                className={`
+          h-2 w-2 md:h-3 md:w-3 rounded-full transition-all duration-300
+          ${index === currentSlide
+                    ? "bg-gradient-to-r from-emerald-500 to-teal-500 w-6 md:w-8 shadow"
+                    : "bg-emerald-300/70 hover:bg-emerald-400/90"}
+        `}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
