@@ -172,7 +172,7 @@ export default function HomePage() {
                     rel="noopener noreferrer"
                     className="inline-block bg-white text-emerald-700 px-8 py-3 rounded-lg font-semibold hover:bg-emerald-50 transition-all transform hover:scale-105 shadow-lg"
                   >
-                    Visit eGov Portal
+                    Visit eGov Website
                   </a>
                   <a
                     href="https://play.google.com/store/apps/details?id=egov.app&hl=en_US"
@@ -226,7 +226,7 @@ export default function HomePage() {
           {/* Available Services */}
           <div className="mt-12">
             <h3 className="text-2xl font-bold text-gray-800 mb-6 text-center">
-              Available Government Services
+              Available eGov Services
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {servicesData.map((service, index) => (

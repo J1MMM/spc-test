@@ -52,18 +52,13 @@ export default function Header() {
       label: "About Us",
       hasDropdown: true,
       subItems: [
-        {
-          label: "City Government",
-          href: "/about-us/city-government",
-          subItems: [
-            { label: "Local Officials", href: "/about-us/city-government/local-officials" },
-          ]
-        },
+        { label: "City Government",href: "/about-us/city-government" },
+        { label: " Local Officials", href: "/about-us/local-officials"},
         { label: "The History of San Pablo", href: "/about-us/history" },
         { label: "Mission and Visions", href: "/about-us/mission-vision"},
-        { label: "Services", href: "/about-us/services" }
       ]
     },
+    { href: "/services", label: "Services" },
     { href: "/disclosure-portal", label: "Disclosure Portal" },
     { href: "/forms", label: "Forms" },
   ];
@@ -118,27 +113,8 @@ export default function Header() {
                             onClick={() => setIsAboutDropdownOpen(false)}
                           >
                             {subItem.label}
-                            {subItem.subItems && (
-                              <ChevronDown className="inline ml-1 h-3 w-3 rotate-270" />
-                            )}
                           </Link>
                           
-                          {/* City Government Sub-submenu */}
-                          {subItem.subItems && (
-                            <div className="absolute left-full top-0 ml-1 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                              {subItem.subItems.map((subSubItem) => (
-                                <Link
-                                  key={subSubItem.href}
-                                  href={subSubItem.href}
-                                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary-600 transition-colors"
-                                  prefetch={false}
-                                  onClick={() => setIsAboutDropdownOpen(false)}
-                                >
-                                  {subSubItem.label}
-                                </Link>
-                              ))}
-                            </div>
-                          )}
                         </div>
                       ))}
                     </div>
@@ -203,22 +179,6 @@ export default function Header() {
                             {subItem.label}
                           </Link>
                           
-                          {/* City Government sub-items in mobile */}
-                          {subItem.subItems && (
-                            <div className="pl-4 mt-1 space-y-1">
-                              {subItem.subItems.map((subSubItem) => (
-                                <Link
-                                  key={subSubItem.href}
-                                  href={subSubItem.href}
-                                  className="block text-xs text-gray-500 hover:text-primary-600 transition-colors py-1"
-                                  prefetch={false}
-                                  onClick={toggleMenu}
-                                >
-                                  {subSubItem.label}
-                                </Link>
-                              ))}
-                            </div>
-                          )}
                         </div>
                       ))}
                     </div>

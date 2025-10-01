@@ -13,7 +13,7 @@ export const news: NewsInterace[] = [
     id: "najie-nagpasalamat-kawani-2025",
     title: "Mayor Najie, Nagpasalamat sa mga kawani at San Pableño",
     date: "09-15-2025",
-    category: "NBG",
+    category: "Governance",
     imageUrl: "https://webapi.sanpablocitygov.org/storage/publications/uCyA0HVbnlSmVCg2octadgj8hJliaM2MbKeGJ20Q.jpg",
     excerpt: "Pinasalamatan ni Mayor Najie Gapangada Jr. ang mga kawani ng Lokal na Pamahalaan ng San Pablo sa kanilang mabilis, episyente, at may ngiting paglilingkod sa mga mamamayan.",
     content: `
@@ -36,7 +36,7 @@ Tinawag niya silang mga *tunay na bayani* — gumawa ng hakbang upang buhayin an
   id: "35m-aid-2025",
   title: "P3.5M Aid, 619 San Pableños Assisted",
   date: "09-08-2025",
-  category: "Events",
+  category: "Financial Aid",
   imageUrl: "https://webapi.sanpablocitygov.org/storage/publications/pF9KOvZxYR4laStGyf46P9c0GIwmGug0rHqjn5SA.jpg",
   excerpt: "619 San Pableños nakatanggap ng mahigit ₱3.5M na medical, burial, at equipment assistance mula Hulyo–Agosto 2025 sa ilalim ng programa ni Mayor Najie B. Gapangada, Jr.",
   content: `
