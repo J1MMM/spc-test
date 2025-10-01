@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { news } from "@/data/news";
 import Link from "next/link";
 import Image from "next/image"
+import { Markdown } from "@/components/Markdown";
 // Generate static parameters for dynamic routes
 export async function generateStaticParams() {
   return news.map((item) => ({
@@ -42,9 +43,7 @@ export default function NewsArticlePage({ params }: { params: { id: string } }) 
                   />
                 </div>
 
-                <div className="prose text-gray-700 max-w-none mt-6">
-                  {article.content}
-                </div>
+                <Markdown className="mt-6">{article.content}</Markdown>
 
                 <Link
                   href="/news"

@@ -166,7 +166,7 @@ export default function HomePage() {
       </section> */}
 
       {/* Events */}
-      <section className="py-20 bg-white/70 backdrop-blur-sm">
+      {/* <section className="py-20 bg-white/70 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12">
           <CalendarSection events={upcomingEvents} />
           <div className="space-y-4">
@@ -174,7 +174,7 @@ export default function HomePage() {
             {upcomingEvents.map((e, i) => <EventsCard key={i} {...e} />)}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Services */}
       <section id="services" className="py-20 bg-gradient-to-b from-white to-emerald-50/30">
