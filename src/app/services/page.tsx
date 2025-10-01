@@ -274,33 +274,6 @@ export default function SanPabloServicesPage() {
         </div>
       </section>
 
-      {/* Emergency Contact Section */}
-      <section className="py-16 px-4 bg-gradient-to-r from-red-600 to-red-700 text-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-white/20 rounded-2xl mb-6">
-              <Phone className="w-10 h-10 text-white" />
-            </div>
-            <h2 className="text-4xl font-bold mb-4">Emergency Hotlines</h2>
-            <p className="text-red-100 text-lg">Available 24/7 for your safety and security</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center border border-white/20">
-              <h3 className="text-xl font-bold mb-2">Police Emergency</h3>
-              <p className="text-3xl font-bold text-red-100">911</p>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center border border-white/20">
-              <h3 className="text-xl font-bold mb-2">Fire Department</h3>
-              <p className="text-3xl font-bold text-red-100">160</p>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center border border-white/20">
-              <h3 className="text-xl font-bold mb-2">Medical Emergency</h3>
-              <p className="text-3xl font-bold text-red-100">143</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Contact CTA */}
       <section className="py-16 px-4">
         <div className="max-w-7xl mx-auto">
