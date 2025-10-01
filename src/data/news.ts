@@ -1,18 +1,18 @@
-interface NewsInterace  {
-    id: string
-    title: string
-    date: string
-    category: string
-    imageUrl: string
-    excerpt: string
-    content: string
+interface NewsInterace {
+  id: string
+  title: string
+  date: string
+  category: string
+  imageUrl: string
+  excerpt: string
+  content: string
 }
 
-export const news : NewsInterace[] = [
+export const news: NewsInterace[] = [
   {
     id: "najie-nagpasalamat-kawani-2025",
     title: "Mayor Najie, Nagpasalamat sa mga kawani at San Pableño",
-    date: "Sep",
+    date: "09-15-2025",
     category: "NBG",
     imageUrl: "https://webapi.sanpablocitygov.org/storage/publications/uCyA0HVbnlSmVCg2octadgj8hJliaM2MbKeGJ20Q.jpg",
     excerpt: "Pinasalamatan ni Mayor Najie Gapangada Jr. ang mga kawani ng Lokal na Pamahalaan ng San Pablo sa kanilang mabilis, episyente, at may ngiting paglilingkod sa mga mamamayan.",
@@ -32,14 +32,14 @@ Kasabay nito, ipinaabot ng Punong Lungsod ang kanyang pasasalamat sa lahat ng na
 Tinawag niya silang mga *tunay na bayani* — gumawa ng hakbang upang buhayin ang industriya ng niyog sa lungsod, na magbubukas ng mas maraming **oportunidad at kabuhayan** para sa mga susunod na henerasyon.
     `,
   },
-  {
-    id: "seven-lakes-festival-2025",
-    title: "P3.5M Aid, 619 San Pableños Assisted",
-    date: "2025-09-08",
-    category: "Events",
-    imageUrl: "https://webapi.sanpablocitygov.org/storage/publications/pF9KOvZxYR4laStGyf46P9c0GIwmGug0rHqjn5SA.jpg",
-    excerpt: "Umabot sa mahigit ₱3.5 milyon na medical, burial, at equipment assistance ang naipamahagi ng Pamahalaang Lungsod sa 619 residente mula Hulyo hanggang Agosto 2025 sa ilalim ng Comprehensive Indigency Assistance Program ni Mayor Najie B. Gapangada, Jr.",
-    content: `
+{
+  id: "35m-aid-2025",
+  title: "P3.5M Aid, 619 San Pableños Assisted",
+  date: "09-08-2025",
+  category: "Events",
+  imageUrl: "https://webapi.sanpablocitygov.org/storage/publications/pF9KOvZxYR4laStGyf46P9c0GIwmGug0rHqjn5SA.jpg",
+  excerpt: "619 San Pableños nakatanggap ng mahigit ₱3.5M na medical, burial, at equipment assistance mula Hulyo–Agosto 2025 sa ilalim ng programa ni Mayor Najie B. Gapangada, Jr.",
+  content: `
 Patuloy ang paghahatid ng serbisyong pangkalusugan at pinansyal na tulong ng Pamahalaang Lungsod sa ilalim ng **Comprehensive Indigency Assistance Program** sa pamumuno ni Mayor Najie B. Gapangada, Jr.  
 
 Sa kabuuan, umabot sa **₱3.5M** ang naipagkaloob na *medical at burial assistance* sa **619 residente** ng lungsod mula **Hulyo–Agosto 2025**.
@@ -63,57 +63,78 @@ Sa kabuuan, umabot sa **₱3.5M** ang naipagkaloob na *medical at burial assista
 
 ## Pahayag ni Mayor Najie
 > “Ang pagpapatupad ng programang ito ay bahagi ng aking pangako na matiyak ang maayos na serbisyong pangkalusugan at sapat na tulong para sa bawat San Pableño, lalo na sa oras ng pangangailangan.”  
-    `,
-  },
+  `,
+},
   {
-    id: "infrastructure-update-2025",
-    title: "Infrastructure Development Update",
-    date: "2025-09-05",
-    imageUrl: "",
-    category: "Infrastructure",
-    excerpt: "Major road improvements and public facilities upgrades underway across the city.",
-    content: `
-# Infrastructure Development Update
-
-![Construction](https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80)
-
-The city is undergoing **significant infrastructure improvements** to enhance the quality of life for residents.
-
-## Current Projects
-1. Road expansions and resurfacing
-2. Upgrades to public parks and recreational facilities
-3. Modernization of public transportation hubs
-4. Installation of energy-efficient street lighting
-
----
-
-### Expected Completion
-These projects are expected to be completed by **mid-2026**, ensuring safer and more efficient public spaces.
-    `,
-  },
-  {
-    id: "renewable-energy-2025",
-    title: "Renewable Energy Milestone Achieved",
-    date: "2025-08-20",
+    id: "sampaloc-lake-rest-2025",
+    title: "Sampaloc Lake to Undergo Temporary Rest Period",
+    date: "09-30-2025",
     category: "Environment",
-    imageUrl: "",
-    excerpt: "Over 50% of the city's electricity now comes from renewable sources.",
+    imageUrl: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/news-and-articles/sampaloc.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJuZXdzLWFuZC1hcnRpY2xlcy9zYW1wYWxvYy5qcGciLCJpYXQiOjE3NTkyODcxNTYsImV4cCI6MTc2MTg3OTE1Nn0.SBJk1aibZ4wYzmPWq21q8u6CBobm3AA0J0hzrnPxjzc",
+    excerpt: "Sampaloc Lake in San Pablo City will be closed from Oct. 1 to Nov. 15, 2025 for rehabilitation and safety measures.",
     content: `
-# Renewable Energy Milestone 🌍
+# Pansamantalang Pamamahinga ng Sampaloc Lake 🌊
 
-![Solar Panels](https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80)
+**Pansamantalang ipapapahinga** ang *Sampaloc Lake area* sa San Pablo City mula **Oktubre 1 hanggang Nobyembre 15, 2025** upang bigyang panahon ang lawa at kapaligiran nito na makabawi at mapangalagaan, ayon sa ipinalabas na anunsyo ng DPWH at ng Pamahalaang Lungsod ng San Pablo.  
 
-We are proud to announce that **over half of the city’s electricity consumption now comes from renewable energy sources** such as solar, wind, and hydroelectric power.
+## Layunin
+- Tiyakin ang kaligtasan ng publiko  
+- Panatilihin ang kaayusan at kalinisan  
+- Ihanda ang Sampaloc Lake bilang pangunahing yaman at atraksyon  
 
-## Sustainability Goals
-- Reduce greenhouse gas emissions by *40%* by 2030
-- Expand solar panel installations on public buildings
-- Offer incentives for residents to adopt renewable energy
+## Mga Gagawin Habang Sarado
+- **DPWH** – Repair ng kalsada sa paligid ng lawa  
+- **City Engineering Office** – Pagsusuri sa posibleng pagguho ng lupa  
+- **City ENRO** – Pagpupungos ng puno para maiwasan ang pagbagsak ng sanga  
+- **BFP** – Pagsusuri ng gusali laban sa sunog  
+- **City Tourism Office** – Pagsasaayos ng mga pasyalan  
+- **City Traffic Management Office** – Pagpapatupad ng batas kontra sagabal sa kalsada at plano sa daloy ng trapiko  
+- **City Solid Waste Management Office** – Pakikipagtulungan sa mga barangay para sa koleksyon ng basura  
+- **Mga organisasyong pangkomunidad** – Linis Lawa Program kasama ang Friends of Seven Lakes Foundation, volunteers, FARMC, at mga barangay  
+
+## Paalala
+- Papayagan lamang ang mga residente, rehistradong bisita, mangingisda, negosyante, at mga kostumer ng may permit.  
+- **Jogging at paglalakad** ay papayagan sa mga ligtas na lugar.  
+- **Ipinagbabawal** ang malalaking pagtitipon tulad ng fun run at konsiyerto.  
+- Magtatalaga ng bantay mula sa PNP at barangay tanod para sa pagsunod.  
 
 ---
 
-### Looking Ahead
-Our city continues to lead the way in building a **cleaner, greener future**.
+### Panawagan
+Hinihiling ng DPWH at Pamahalaang Lungsod ang **kooperasyon ng lahat** upang maging matagumpay ang proyektong ito para sa kapakanan ng komunidad at kalikasan. 🌱
+    `,
+  },
+  {
+    id: "ugnayang-nbg-2025",
+    title: "Government Services to Reach Barangays via UGNAYANG NBG",
+    date: "09-13-2025",
+    category: "Governance",
+    imageUrl: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/banners/carousel4.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJiYW5uZXJzL2Nhcm91c2VsNC5qcGciLCJpYXQiOjE3NTkyMDc0NjIsImV4cCI6MTc2MTc5OTQ2Mn0.X94fQEbi1ckyWv2aib91tbi-OG7OBT809uP10bkxJFI",
+    excerpt: "Mayor Najie B. Gapangada Jr. launches 'UGNAYANG NBG' to bring government services closer to barangays.",
+    content: `
+# Serbisyong Gobyerno sa Barangay 🏛️
+
+Ipinahayag ni **Mayor Najie B. Gapangada Jr.** na ihahatid sa mga barangay ang mga serbisyo ng Pamahalaang Lokal ng San Pablo sa pamamagitan ng **"UGNAYANG NBG: Nasa Barangay ang Gobyerno."**  
+
+## Layunin
+- Ilapit ang serbisyo publiko mula City Hall patungo sa mga barangay  
+- Malaman ang katatayuan at pangangailangan ng mga residente  
+- Magbigay ng tuloy-tuloy na serbisyo hindi lamang tuwing eleksyon kundi buong taon  
+
+## Paraan ng Pagpapatupad
+- **2025**: Clustering ng barangay (3–4 barangay sa isang sentro) dahil bagong termino pa lamang ni Mayor Najie  
+- **Mga susunod na taon**: Bawat barangay ay personal na pupuntahan  
+- Ang mga pagbisita ay magsisilbing **People’s Day** ni Mayor Najie sa mga barangay  
+
+## Abangan
+- Ang anunsyo ng iskedyul ng pagbisita ng Mayor kasama ang mga empleyado at volunteers ng lokal na pamahalaan  
+- Mga serbisyong ibababa sa barangay: medikal, dokumentaryo, pangkabuhayan, at iba pang tulong para sa mamamayan  
+
+---
+
+### Pahayag
+Ayon kay Mayor Najie:  
+> *"Ang paglilingkod sa tao ay hindi dapat natatapos sa panahon ng kampanya—ito ay dapat buong taon."*  
     `,
   },
 ];

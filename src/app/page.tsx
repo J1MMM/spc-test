@@ -62,6 +62,14 @@ const upcomingEvents = [
 
 
 export default function HomePage() {
+
+  const sortedNews = [...news].sort((a, b) => {
+    const dateA = new Date(a.date); // a.date is mm-dd-yyyy
+    const dateB = new Date(b.date);
+    return dateB.getTime() - dateA.getTime();
+  });
+
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-emerald-50/30">
 
@@ -97,7 +105,7 @@ export default function HomePage() {
             <p className="text-xl text-emerald-600">Stay informed with the latest developments and initiatives</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {news.slice(0, 3).map((n, i) => (
+            {sortedNews.slice(0, 3).map((n, i) => (
               <NewsCard key={i} {...n} />
             ))}
           </div>
