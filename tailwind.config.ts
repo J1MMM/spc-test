@@ -1,5 +1,6 @@
 import type { Config } from "tailwindcss"
 import animate from "tailwindcss-animate" // Changed to ES module import
+import typohraphy from "@tailwindcss/typography"
 
 const config: Config = {
   darkMode: "class", // Changed to string "class" to satisfy type requirements
@@ -86,7 +87,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [animate], // Updated to use the imported animate module
+  plugins: [animate, typohraphy], // Updated to use the imported animate module
 }
 
 export default config

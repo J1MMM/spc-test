@@ -7,6 +7,13 @@ import Image from "next/image";
 import { news } from "@/data/news";
 
 export default function NewsPage() {
+  // Sort news by date (latest first)
+  const sortedNews = [...news].sort((a, b) => {
+    const dateA = new Date(a.date); // date is mm-dd-yyyy
+    const dateB = new Date(b.date);
+    return dateB.getTime() - dateA.getTime();
+  });
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-emerald-50/30">
       {/* Hero Section */}
@@ -29,7 +36,7 @@ export default function NewsPage() {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {news.map((item) => {
+            {sortedNews.map((item) => {
               const imageSrc =
                 item.imageUrl && item.imageUrl.trim() !== ""
                   ? item.imageUrl
