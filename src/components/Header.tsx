@@ -29,34 +29,33 @@ export default function Header() {
     }
   }, [isMenuOpen]);
 
-  // Close dropdown when clicking outside
+  // Close dropdown when clicking outside (desktop)
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
-      if (!target.closest('.about-dropdown')) {
+      if (!target.closest(".about-dropdown")) {
         setIsAboutDropdownOpen(false);
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
 
   const navItems = [
     { href: "/", label: "Home" },
     { href: "/news", label: "News" },
-    { 
-      href: "/about-us", 
-      label: "About Us",
+    {
+      label: "About Us", // ❌ no href here
       hasDropdown: true,
       subItems: [
-        { label: "City Government",href: "/about-us/city-government" },
-        { label: " Local Officials", href: "/about-us/local-officials"},
+        { label: "City Government", href: "/about-us/city-government" },
+        { label: "Local Officials", href: "/about-us/local-officials" },
         { label: "The History of San Pablo", href: "/about-us/history" },
-        { label: "Mission and Visions", href: "/about-us/mission-vision"},
-      ]
+        { label: "Mission and Visions", href: "/about-us/mission-vision" },
+      ],
     },
     { href: "/services", label: "Services" },
     { href: "/disclosure-portal", label: "Disclosure Portal" },
@@ -86,43 +85,51 @@ export default function Header() {
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex gap-6 items-center" role="navigation">
           {navItems.map((item) => (
-            <div key={item.href} className="relative about-dropdown">
+            <div
+              key={item.label}
+              className="relative about-dropdown"
+            >
               {item.hasDropdown ? (
                 <div className="relative">
                   <button
+                    type="button"
                     className="flex items-center text-sm font-medium hover:text-primary-600 transition-colors text-gray-600"
-                    onClick={() => setIsAboutDropdownOpen(!isAboutDropdownOpen)}
+                    onClick={() =>
+                      setIsAboutDropdownOpen(!isAboutDropdownOpen)
+                    }
                     onMouseEnter={() => setIsAboutDropdownOpen(true)}
                   >
                     {item.label}
-                    <ChevronDown className={`ml-1 h-4 w-4 transition-transform ${isAboutDropdownOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown
+                      className={`ml-1 h-4 w-4 transition-transform ${
+                        isAboutDropdownOpen ? "rotate-180" : ""
+                      }`}
+                    />
                   </button>
-                  
+
                   {isAboutDropdownOpen && (
-                    <div 
+                    <div
                       className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-100 py-2 z-50"
                       onMouseEnter={() => setIsAboutDropdownOpen(true)}
                       onMouseLeave={() => setIsAboutDropdownOpen(false)}
                     >
                       {item.subItems.map((subItem) => (
-                        <div key={subItem.href} className="relative group">
-                          <Link
-                            href={subItem.href}
-                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary-600 transition-colors"
-                            prefetch={false}
-                            onClick={() => setIsAboutDropdownOpen(false)}
-                          >
-                            {subItem.label}
-                          </Link>
-                          
-                        </div>
+                        <Link
+                          key={subItem.href}
+                          href={subItem.href}
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary-600 transition-colors"
+                          prefetch={false}
+                          onClick={() => setIsAboutDropdownOpen(false)}
+                        >
+                          {subItem.label}
+                        </Link>
                       ))}
                     </div>
                   )}
                 </div>
               ) : (
                 <Link
-                  href={item.href}
+                  href={item.href!}
                   className="text-sm font-medium hover:text-primary-600 transition-colors text-gray-600"
                   prefetch={false}
                 >
@@ -141,7 +148,11 @@ export default function Header() {
           aria-expanded={isMenuOpen}
           aria-controls="mobile-menu"
         >
-          {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {isMenuOpen ? (
+            <X className="h-6 w-6" />
+          ) : (
+            <Menu className="h-6 w-6" />
+          )}
           <span className="sr-only">Toggle menu</span>
         </Button>
       </div>
@@ -155,38 +166,41 @@ export default function Header() {
       >
         <nav className="flex flex-col gap-2 p-6" role="navigation">
           {navItems.map((item) => (
-            <div key={item.href}>
+            <div key={item.label}>
               {item.hasDropdown ? (
                 <div>
                   <button
+                    type="button"
                     className="flex items-center justify-between w-full text-sm lg:text-base font-medium text-gray-600 hover:text-primary-600 transition-colors py-2"
                     onClick={toggleMobileAbout}
                   >
                     {item.label}
-                    <ChevronDown className={`h-4 w-4 transition-transform ${isMobileAboutOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform ${
+                        isMobileAboutOpen ? "rotate-180" : ""
+                      }`}
+                    />
                   </button>
-                  
+
                   {isMobileAboutOpen && (
                     <div className="pl-4 mt-2 space-y-2">
                       {item.subItems.map((subItem) => (
-                        <div key={subItem.href}>
-                          <Link
-                            href={subItem.href}
-                            className="block text-sm text-gray-600 hover:text-primary-600 transition-colors py-1"
-                            prefetch={false}
-                            onClick={toggleMenu}
-                          >
-                            {subItem.label}
-                          </Link>
-                          
-                        </div>
+                        <Link
+                          key={subItem.href}
+                          href={subItem.href}
+                          className="block text-sm text-gray-600 hover:text-primary-600 transition-colors py-1"
+                          prefetch={false}
+                          onClick={toggleMenu}
+                        >
+                          {subItem.label}
+                        </Link>
                       ))}
                     </div>
                   )}
                 </div>
               ) : (
                 <Link
-                  href={item.href}
+                  href={item.href!}
                   className="block text-sm lg:text-base font-medium text-gray-600 hover:text-primary-600 transition-colors py-2"
                   prefetch={false}
                   onClick={toggleMenu}
