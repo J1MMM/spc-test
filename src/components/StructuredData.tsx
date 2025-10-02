@@ -1,5 +1,16 @@
 // components/StructuredData.tsx
+'use client';
+
+import { useEffect, useState } from 'react';
+
 export default function StructuredData() {
+  const [currentDate, setCurrentDate] = useState('2025-01-01T00:00:00+08:00');
+
+  useEffect(() => {
+    // Set current date only on client side after hydration
+    setCurrentDate(new Date().toISOString());
+  }, []);
+
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "GovernmentOrganization",
@@ -22,10 +33,10 @@ export default function StructuredData() {
       "latitude": "14.0683",
       "longitude": "121.3256"
     },
-    "telephone": "+63-xx-xxxx-xxxx", // Replace with actual number
-    "email": "info@sanpablocity.gov.ph", // Replace with actual email
+    "telephone": "+63-xx-xxxx-xxxx",
+    "email": "info@sanpablocity.gov.ph",
     "sameAs": [
-      "https://www.facebook.com/SanPabloCityOfficial", // Add actual social media URLs
+      "https://www.facebook.com/SanPabloCityOfficial",
       "https://twitter.com/SanPabloCity",
     ],
     "parentOrganization": {
@@ -75,7 +86,7 @@ export default function StructuredData() {
       "height": 1080
     },
     "datePublished": "2025-01-01T00:00:00+08:00",
-    "dateModified": new Date().toISOString(),
+    "dateModified": currentDate,
     "inLanguage": "en-PH"
   };
 
