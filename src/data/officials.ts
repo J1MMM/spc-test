@@ -15,7 +15,7 @@ export const officials: Officialnterface[] = [
     name: "Hon. Arcadio B. Gapapangda Jr., MNSA",
     position: "City Mayor",
     department: "Office of the Mayor",
-    image: "https://www.sanpablocity.gov.ph/images/officials/Mayor2.png",
+    image: "/officials/mayor.png",
     email: "mayor@sanpablocity.gov.ph",
     phone: "(049) 562-1234",
     description: "Leading San Pablo City towards sustainable development and progress for all citizens."
@@ -25,7 +25,7 @@ export const officials: Officialnterface[] = [
     name: "Hon. Justin G. Colago",
     position: "Vice Mayor",
     department: "Office of the Vice Mayor",
-    image: "https://www.sanpablocity.gov.ph/images/ViceJC.png",
+    image: "/officials/vm.png",
     email: "vicemayor@sanpablocity.gov.ph",
     phone: "(049) 562-1235",
     description: "Supporting legislative initiatives and community welfare programs."
@@ -35,8 +35,8 @@ export const officials: Officialnterface[] = [
     name: "Hon. Carmela A. Acebedo",
     position: "City Councilor",
     department: "Sangguniang Panglungsod",
-    image: "https://www.sanpablocity.gov.ph/images/CounCarmelaAcebedo.png",
-    email: "councilor1@sanpablocity.gov.ph",
+    image: "/officials/sp_acebedo.png",
+    email: "caacebedo@sanpablocity.gov.ph",
     phone: "(049) 562-1236",
     description: "Championing infrastructure development and public safety initiatives."
   },
@@ -45,17 +45,17 @@ export const officials: Officialnterface[] = [
     name: "Hon. Shaira Aliya A. Diaz",
     position: "City Councilor",
     department: "Sangguniang Panglungsod",
-    image: "https://www.sanpablocity.gov.ph/images/officials/DIAZ__SHAIRA_ALIYAH.png",
-    email: "councilor2@sanpablocity.gov.ph",
+    image: "/officials/sp_diaz.png",
+    email: "@sanpablocity.gov.ph",
     phone: "(049) 562-1237",
     description: "Advocating for education, health services, and women's rights."
   },
   {
     id: 5,
-    name: "Hon. Martin Angelo B. Adrina, Jr.",
+    name: "Hon. Martin Angelo B. Adriano, Jr.",
     position: "City Councilor",
     department: "Sangguniang Panglungsod",
-    image: "https://www.sanpablocity.gov.ph/images/CounGelAdriano.png",
+    image: "/officials/sp_adriano.png",
     email: "councilor3@sanpablocity.gov.ph",
     phone: "(049) 562-1238",
     description: "Promoting business development and economic growth in the city."
@@ -65,7 +65,7 @@ export const officials: Officialnterface[] = [
     name: "Hon. John Edgar C. Adajar",
     position: "City Councilor",
     department: "Sangguniang Panglungsod",
-    image: "https://www.sanpablocity.gov.ph/images/officials/ADAJAR__JOHN_EDGAR.png",
+    image: "/officials/sp_adajar.png",
     email: "councilor4@sanpablocity.gov.ph",
     phone: "(049) 562-1239",
     description: "Focusing on environmental protection and sustainable tourism."
@@ -75,7 +75,7 @@ export const officials: Officialnterface[] = [
     name: "Hon. Leonardo C. Villanueva",
     position: "City Councilor",
     department: "Sangguniang Panglungsod",
-    image: "https://www.sanpablocity.gov.ph/images/officials/VILLANUEVA__LEONARDO.png",
+    image: "/officials/sp_villanueva.png",
     email: "councilor4@sanpablocity.gov.ph",
     phone: "(049) 562-1239",
     description: "Focusing on environmental protection and sustainable tourism."
@@ -85,7 +85,7 @@ export const officials: Officialnterface[] = [
     name: "Hon. Syra A. Medina",
     position: "City Councilor",
     department: "Sangguniang Panglungsod",
-    image: "https://www.sanpablocity.gov.ph/images/officials/MEDINA__SYRA.png",
+    image: "/officials/sp_medina.png",
     email: "councilor4@sanpablocity.gov.ph",
     phone: "(049) 562-1239",
     description: "Focusing on environmental protection and sustainable tourism."
@@ -95,7 +95,7 @@ export const officials: Officialnterface[] = [
     name: "Hon. Richard C. Pavico",
     position: "City Councilor",
     department: "Sangguniang Panglungsod",
-    image: "https://www.sanpablocity.gov.ph/images/CounChadPavico.png",
+    image: "/officials/sp_pavico.png",
     email: "councilor4@sanpablocity.gov.ph",
     phone: "(049) 562-1239",
     description: "Focusing on environmental protection and sustainable tourism."
@@ -105,7 +105,7 @@ export const officials: Officialnterface[] = [
     name: "Hon. Lou Vicent B. Amante",
     position: "City Councilor",
     department: "Sangguniang Panglungsod",
-    image: "https://www.sanpablocity.gov.ph/images/officials/AMANTE__LOU_VINCENT.png",
+    image: "/officials/sp_lou_amante.png",
     email: "councilor4@sanpablocity.gov.ph",
     phone: "(049) 562-1239",
     description: "Focusing on environmental protection and sustainable tourism."
@@ -115,7 +115,7 @@ export const officials: Officialnterface[] = [
     name: "Hon. Cesarito C. Ticzon",
     position: "City Councilor",
     department: "Sangguniang Panglungsod",
-    image: "https://www.sanpablocity.gov.ph/images/officials/TICZON__CESARITO.png",
+    image: "/officials/sp_ticzon.png",
     email: "councilor4@sanpablocity.gov.ph",
     phone: "(049) 562-1239",
     description: "Focusing on environmental protection and sustainable tourism."
@@ -125,7 +125,7 @@ export const officials: Officialnterface[] = [
     name: "Hon. Francis A. Calatraba",
     position: "City Councilor",
     department: "Sangguniang Panglungsod",
-    image: "https://www.sanpablocity.gov.ph/images/CounFrancisCalatraba.png",
+    image: "/officials/sp_calatraba.png",
     email: "councilor4@sanpablocity.gov.ph",
     phone: "(049) 562-1239",
     description: "Focusing on environmental protection and sustainable tourism."
@@ -135,7 +135,7 @@ export const officials: Officialnterface[] = [
     name: "Hon. Ariston A. Amante",
     position: "City Councilor",
     department: "Sangguniang Panglungsod",
-    image: "https://www.sanpablocity.gov.ph/images/AristonAmante.png",
+    image: "/officials/sp_aris_amante.png",
     email: "councilor4@sanpablocity.gov.ph",
     phone: "(049) 562-1239",
     description: "Focusing on environmental protection and sustainable tourism."
@@ -145,7 +145,7 @@ export const officials: Officialnterface[] = [
     name: "Hon. Eldrich Khristoffer B. Villanueva",
     position: "City Councilor",
     department: "Sangguniang Panglungsod",
-    image: "https://www.sanpablocity.gov.ph/images/SKFED.png",
+    image: "/officials/sp_eldrich_villanueva.png",
     email: "councilor4@sanpablocity.gov.ph",
     phone: "(049) 562-1239",
     description: "Focusing on environmental protection and sustainable tourism."
