@@ -48,7 +48,7 @@ export default function Header() {
     { href: "/", label: "Home" },
     { href: "/news", label: "News" },
     {
-      label: "About Us", // ❌ no href here
+      label: "About Us",
       hasDropdown: true,
       subItems: [
         { label: "City Government", href: "/about-us/city-government" },
