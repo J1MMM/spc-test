@@ -34,8 +34,8 @@ export default function RootLayout({children,}: Readonly<{children: React.ReactN
           enableSystem
           disableTransitionOnChange
         >
-          <Header/>'
-          <HotlinesSidebar />'
+          <Header/>
+          <HotlinesSidebar />
           <TawkChatWidget />
           <main className="flex-1">{children}</main>
           <Footer/>
