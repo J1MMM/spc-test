@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import HomePageClient from "@/components/HomePageClient";
+import HomePageClient from "@/components/client/HomePageClient";
 
 // SEO Metadata Configuration
 export const metadata: Metadata = {

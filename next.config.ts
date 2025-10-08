@@ -3,6 +3,7 @@
 const nextConfig = {
   images: {
     domains: [
+      'www.sanpablocity.gov.ph',
       'sanpablocity.gov.ph',
       'hvalkmxibjgrwipfuvhw.supabase.co', // ✅ add this
       'webapi.sanpablocitygov.org'
