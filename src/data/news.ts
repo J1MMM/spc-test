@@ -137,4 +137,55 @@ Ayon kay Mayor Najie:
 > *"Ang paglilingkod sa tao ay hindi dapat natatapos sa panahon ng kampanya—ito ay dapat buong taon."*  
     `,
   },
+  {
+    id: "100-days-service-2025",
+    title: "100 Days of Service: Mayor Najie B. Gapangada's Leadership",
+    date: "09-01-2025",
+    category: "Governance",
+    imageUrl: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/banners/carousel5.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJiYW5uZXJzL2Nhcm91c2VsNS5qcGciLCJpYXQiOjE3NTk5Mzg5MzgsImV4cCI6MTc2MjUzMDkzOH0.m7ihihHqt71KyZh4ZBHg90gVfVlsvCAlnFK2hhGUpxo",
+    excerpt: "Celebrating 100 days of dedicated service to the community under Mayor Najie B. Gapangada's leadership.",
+    content: `
+    # 🏛️ State of the City Address (SOCA)
+
+## *Ulat ng Unang Isandaang Araw ng Serbisyo*  
+### Hon. Arcadio “Najie” Gapangada Jr.  
+**Punong Lungsod**
+
+---
+
+### 📅 Petsa at Oras  
+**Biyernes, Oktubre 10, 2025 — 7:30 AM**
+
+Inaanyayahan ang lahat na saksihan ang **unang State of the City Address (SOCA)** ni *Punong Lungsod Arcadio “Najie” Gapangada Jr.*, na gaganapin sa darating na **Biyernes, ika-10 ng Oktubre 2025, ganap na alas-7:30 ng umaga.**
+
+---
+
+## 🎯 Layunin ng Pagdiriwang
+
+Ang **State of the City Address** ay isang mahalagang pagkakataon upang ipabatid sa mga mamamayan ang mga **naging tagumpay, programa, at inisyatiba** ng bagong pamunuan sa loob ng unang **isandaang (100) araw** ng panunungkulan.
+
+Karaniwan nang itinuturing ang unang 100 araw bilang panahon ng **pagtatatag ng pundasyon** para sa isang matatag na pamahalaan.  
+Ngunit sa pamumuno ni **Mayor Gapangada**, ito ay naging higit pa rito—isang panahon ng **tunay na pagkilos, reporma, at pagbabago.**
+
+---
+
+## 🔑 Mga Mahahalagang Inisyatiba
+
+Sa unang isandaang araw, agad na sinimulan ng kasalukuyang liderato ang mga hakbang tungo sa **malinis, episyente, at tapat na pamamahala**, kabilang ang:
+
+- ✅ **Pagpili at paghirang** ng mga mahuhusay at kwalipikadong kawani na magiging katuwang sa pagpapatakbo ng pamahalaang lokal.  
+- ✅ **Pagpapatupad ng mga programang nakasentro sa TEK — Trabaho, Edukasyon, at Kalusugan**, bilang pangunahing haligi ng pagpapaunlad.  
+- ✅ **Pagpaplano ng mga proyektong pangkaunlaran** na tunay na magbubunga ng kapakinabangan para sa bawat mamamayan.
+
+---
+
+## 🌆 Isang Panawagan sa Lahat
+
+Ang **State of the City Address** ay magsisilbing pagkakataon upang **ipahayag ng Punong Lungsod** ang kanyang mga nagawa, layunin, at mga susunod na hakbang para sa higit pang **pag-unlad at kapakanan ng buong lungsod.**
+
+📍 **Inaanyayahan ang lahat** na tunghayan ang kanyang ulat at maging bahagi ng paglalakbay tungo sa isang **mas maunlad, maayos, at makataong pamahalaan.**
+
+---
+`
+  }
 ];
