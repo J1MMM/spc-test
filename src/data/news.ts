@@ -140,7 +140,7 @@ Ayon kay Mayor Najie:
   {
     id: "100-days-service-2025",
     title: "100 Days of Service: Mayor Najie B. Gapangada's Leadership",
-    date: "09-01-2025",
+    date: "10-08-2025",
     category: "Governance",
     imageUrl: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/banners/carousel5.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJiYW5uZXJzL2Nhcm91c2VsNS5qcGciLCJpYXQiOjE3NTk5Mzg5MzgsImV4cCI6MTc2MjUzMDkzOH0.m7ihihHqt71KyZh4ZBHg90gVfVlsvCAlnFK2hhGUpxo",
     excerpt: "Celebrating 100 days of dedicated service to the community under Mayor Najie B. Gapangada's leadership.",
