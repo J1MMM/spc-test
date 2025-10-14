@@ -147,7 +147,7 @@ Ayon kay Mayor Najie:
     content: `
     # 🏛️ State of the City Address (SOCA)
 
-## *Ulat ng Unang Isandaang Araw ng Serbisyo*  
+## Ulat ng Unang Isandaang Araw ng Serbisyo  
 ### Hon. Arcadio “Najie” Gapangada Jr.  
 **Punong Lungsod**
 
