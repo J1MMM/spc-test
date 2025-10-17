@@ -83,19 +83,19 @@ const ServiceCard = ({
             </div>
 
             {/* Coming Soon Badge - Desktop positioned */}
-            <div className="hidden sm:flex absolute top-4 right-4">
+            {/* <div className="hidden sm:flex absolute top-4 right-4">
               <div className="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                 Coming Soon
               </div>
-            </div>
+            </div> */}
           </div>
 
           {/* Desktop Badge - absolute positioned for desktop only */}
-          <div className="hidden sm:flex sm:absolute sm:top-4 sm:right-4">
+          {/* <div className="hidden sm:flex sm:absolute sm:top-4 sm:right-4">
             <div className="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
               Coming Soon
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     );
@@ -177,6 +177,15 @@ export default function SanPabloServicesPage() {
       description:
         "Apply for business permits, renewals, and licenses. Fast-track processing for new business registrations and renewals.",
       link: "https://bplo.sanpablocity.gov.ph",
+      category: "Business",
+      available: true,
+    },
+    {
+      icon: Briefcase,
+      title: "E-Government Services",
+      description:
+        "Essentially providing the Filipino access to an online one-stop shop giving a variety of LGU System Automation.",
+      link: "https://elgu-city-of-san-pablo-laguna.e.gov.ph",
       category: "Business",
       available: true,
     },
