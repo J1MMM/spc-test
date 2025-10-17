@@ -70,8 +70,8 @@ const ServiceCard = ({
             </p>
 
             {/* Coming Soon Label */}
-            <div className="flex items-center gap-2 text-gray-500 font-medium">
-              <span className="text-xs sm:text-sm">Coming Soon</span>
+            <div className="hidden sm:flex items-center gap-2 text-gray-500 font-medium">
+              <span className="text-sm">Coming Soon</span>
               <ChevronRight className="w-4 h-4" />
             </div>
 
@@ -81,21 +81,7 @@ const ServiceCard = ({
                 Coming Soon
               </div>
             </div>
-
-            {/* Coming Soon Badge - Desktop positioned */}
-            {/* <div className="hidden sm:flex absolute top-4 right-4">
-              <div className="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
-                Coming Soon
-              </div>
-            </div> */}
           </div>
-
-          {/* Desktop Badge - absolute positioned for desktop only */}
-          {/* <div className="hidden sm:flex sm:absolute sm:top-4 sm:right-4">
-            <div className="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
-              Coming Soon
-            </div>
-          </div> */}
         </div>
       </div>
     );
