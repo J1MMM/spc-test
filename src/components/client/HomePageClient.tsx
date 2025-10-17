@@ -1,5 +1,5 @@
-"use client"
-import { MapPin } from "lucide-react"
+"use client";
+import { MapPin } from "lucide-react";
 
 import HomeCarousel from "@/components/home/HomeCarousel";
 import DateTime from "@/components/home/DateTime";
@@ -7,12 +7,11 @@ import DateTime from "@/components/home/DateTime";
 // import OrdinanceCard from "@/components/home/OrdinanceCard";
 import NewsCard from "@/components/home/NewsCard";
 // import EventsCard from "@/components/home/EventsCard";
-import { news } from "@/data/news"
+import { news } from "@/data/news";
 import Image from "next/image";
 import ServiceCard from "@/components/home/ServiceCard";
 import { servicesData } from "@/data/service";
 import StructuredData from "@/components/StructuredData";
-
 
 // const ordinances = [
 //   {
@@ -62,15 +61,12 @@ import StructuredData from "@/components/StructuredData";
 //   }
 // ];
 
-
 export default function HomePageClient() {
-
   const sortedNews = [...news].sort((a, b) => {
     const dateA = new Date(a.date); // a.date is mm-dd-yyyy
     const dateB = new Date(b.date);
     return dateB.getTime() - dateA.getTime();
   });
-
 
   return (
     <>
@@ -88,18 +84,22 @@ export default function HomePageClient() {
         </section>
 
         {/* Quick Info with ARIA labels */}
-        <section
-          className="py-6 px-4"
-          aria-label="Quick Information"
-        >
+        <section className="py-6 px-4" aria-label="Quick Information">
           <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-6">
             <DateTime />
             <div className="bg-white/80 backdrop-blur-sm p-4 rounded-xl shadow-lg border border-white/20">
               <div className="flex items-center space-x-3">
-                <MapPin className="w-6 h-6 text-emerald-600" aria-hidden="true" />
+                <MapPin
+                  className="w-6 h-6 text-emerald-600"
+                  aria-hidden="true"
+                />
                 <div>
-                  <div className="font-semibold text-emerald-900">City of San Pablo</div>
-                  <div className="text-sm text-emerald-600">Laguna, Philippines</div>
+                  <div className="font-semibold text-emerald-900">
+                    City of San Pablo
+                  </div>
+                  <div className="text-sm text-emerald-600">
+                    Laguna, Philippines
+                  </div>
                 </div>
               </div>
             </div>
@@ -114,7 +114,10 @@ export default function HomePageClient() {
         >
           <div className="max-w-7xl mx-auto px-4">
             <header className="text-center mb-16">
-              <h2 id="news-heading" className="text-4xl font-bold text-emerald-900 mb-4">
+              <h2
+                id="news-heading"
+                className="text-4xl font-bold text-emerald-900 mb-4"
+              >
                 News & Updates
               </h2>
               <p className="text-xl text-emerald-600">
@@ -155,23 +158,37 @@ export default function HomePageClient() {
                   </div>
                   <h3 className="text-2xl font-bold mb-4">eGov PH Services</h3>
                   <p className="text-emerald-50 text-lg mb-6">
-                    Access integrated government services in one convenient platform. Complete transactions anytime, anywhere with our digital government partner.
+                    Access integrated government services in one convenient
+                    platform. Complete transactions anytime, anywhere with our
+                    digital government partner.
                   </p>
                   <ul className="flex flex-wrap gap-4 mb-6" role="list">
                     <li className="flex items-center gap-2 text-emerald-50">
-                      <div className="w-2 h-2 bg-emerald-300 rounded-full" aria-hidden="true"></div>
+                      <div
+                        className="w-2 h-2 bg-emerald-300 rounded-full"
+                        aria-hidden="true"
+                      ></div>
                       <span className="text-sm">One-Stop Shop</span>
                     </li>
                     <li className="flex items-center gap-2 text-emerald-50">
-                      <div className="w-2 h-2 bg-emerald-300 rounded-full" aria-hidden="true"></div>
+                      <div
+                        className="w-2 h-2 bg-emerald-300 rounded-full"
+                        aria-hidden="true"
+                      ></div>
                       <span className="text-sm">Secure Transactions</span>
                     </li>
                     <li className="flex items-center gap-2 text-emerald-50">
-                      <div className="w-2 h-2 bg-emerald-300 rounded-full" aria-hidden="true"></div>
+                      <div
+                        className="w-2 h-2 bg-emerald-300 rounded-full"
+                        aria-hidden="true"
+                      ></div>
                       <span className="text-sm">24/7 Access</span>
                     </li>
                   </ul>
-                  <nav className="flex flex-col sm:flex-row gap-3 mt-8" aria-label="eGov Platform Links">
+                  <nav
+                    className="flex flex-col sm:flex-row gap-3 mt-8"
+                    aria-label="eGov Platform Links"
+                  >
                     <a
                       href="https://e.gov.ph"
                       target="_blank"
@@ -188,12 +205,19 @@ export default function HomePageClient() {
                       className="bg-emerald-700 text-white px-6 py-2.5 rounded-lg hover:bg-emerald-800 transition-all flex items-center gap-3 justify-center"
                       aria-label="Download eGov PH app on Google Play Store (opens in new tab)"
                     >
-                      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <svg
+                        className="w-6 h-6"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
                         <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
                       </svg>
                       <div className="text-left">
                         <div className="text-xs">GET IT ON</div>
-                        <div className="text-sm font-semibold -mt-1">Google Play</div>
+                        <div className="text-sm font-semibold -mt-1">
+                          Google Play
+                        </div>
                       </div>
                     </a>
                     <a
@@ -203,12 +227,19 @@ export default function HomePageClient() {
                       className="bg-emerald-700 text-white px-6 py-2.5 rounded-lg hover:bg-emerald-800 transition-all flex items-center gap-3 justify-center"
                       aria-label="Download eGov PH app on Apple App Store (opens in new tab)"
                     >
-                      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <svg
+                        className="w-6 h-6"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
                         <path d="M17.05,20.28C16.03,21.23 14.96,20.95 13.95,20.46C12.88,19.96 11.89,19.94 10.76,20.46C9.33,21.13 8.57,20.81 7.67,20.28C3.54,17.54 4.13,12.27 8.75,12.04C9.84,12.1 10.61,12.68 11.26,12.72C12.29,12.5 13.28,11.89 14.38,11.97C15.73,12.08 16.74,12.64 17.42,13.65C14.57,15.35 15.23,19.4 17.05,20.28M12.03,11.93C11.88,9.82 13.63,8.1 15.66,7.93C16,10.29 13.37,12.08 12.03,11.93Z" />
                       </svg>
                       <div className="text-left">
                         <div className="text-xs">Download on the</div>
-                        <div className="text-sm font-semibold -mt-1">App Store</div>
+                        <div className="text-sm font-semibold -mt-1">
+                          App Store
+                        </div>
                       </div>
                     </a>
                     <a
@@ -218,12 +249,19 @@ export default function HomePageClient() {
                       className="bg-emerald-700 text-white px-6 py-2.5 rounded-lg hover:bg-emerald-800 transition-all flex items-center gap-3 justify-center"
                       aria-label="Download eGov PH app on Huawei AppGallery (opens in new tab)"
                     >
-                      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <svg
+                        className="w-6 h-6"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
                         <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6M12,8A4,4 0 0,0 8,12A4,4 0 0,0 12,16A4,4 0 0,0 16,12A4,4 0 0,0 12,8Z" />
                       </svg>
                       <div className="text-left">
                         <div className="text-xs">EXPLORE IT ON</div>
-                        <div className="text-sm font-semibold -mt-1">AppGallery</div>
+                        <div className="text-sm font-semibold -mt-1">
+                          AppGallery
+                        </div>
                       </div>
                     </a>
                   </nav>
@@ -233,10 +271,16 @@ export default function HomePageClient() {
 
             {/* Available Services */}
             <div className="mt-12">
-              <h3 id="services-heading" className="text-2xl font-bold text-gray-800 mb-6 text-center">
+              <h3
+                id="services-heading"
+                className="text-2xl font-bold text-gray-800 mb-6 text-center"
+              >
                 Available eGov Services
               </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
+              <div
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                role="list"
+              >
                 {servicesData.map((service, index) => (
                   <div key={index} role="listitem">
                     <ServiceCard
