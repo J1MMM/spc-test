@@ -40,33 +40,60 @@ const ServiceCard = ({
 }: ServiceCardProps) => {
   if (!available) {
     return (
-      <div className="group relative bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl shadow-lg border border-gray-200 p-8 cursor-not-allowed overflow-hidden">
-        {/* Background overlay */}
-        <div className="absolute inset-0 bg-white/40 backdrop-blur-sm" />
-
-        {/* Coming Soon badge */}
-        <div className="absolute top-4 right-4 z-10 bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
-          Coming Soon
-        </div>
-
-        <div className="relative z-5 flex items-start gap-6">
+      <div className="group bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl shadow-lg border border-gray-200 p-6 sm:p-8 cursor-not-allowed overflow-hidden opacity-75 hover:opacity-85 transition-opacity">
+        <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
+          {/* Icon Container */}
           <div className="flex-shrink-0">
-            <div className="w-16 h-16 bg-gradient-to-br from-gray-300 to-gray-400 rounded-xl flex items-center justify-center opacity-50">
-              <Icon className="w-8 h-8 text-gray-500" />
+            <div className="w-14 sm:w-16 h-14 sm:h-16 bg-gradient-to-br from-gray-300 to-gray-400 rounded-xl flex items-center justify-center">
+              <Icon className="w-7 sm:w-8 h-7 sm:h-8 text-gray-500" />
             </div>
           </div>
-          <div className="flex-1">
-            <div className="flex items-center gap-2 mb-2">
-              <h3 className="text-xl font-bold text-gray-600">{title}</h3>
-              <Lock className="w-4 h-4 text-gray-400" />
+
+          {/* Content Container */}
+          <div className="flex-1 min-w-0">
+            {/* Header with Title and Lock Icon */}
+            <div className="flex items-start justify-between gap-2 mb-2">
+              <h3 className="text-lg sm:text-xl font-bold text-gray-600 leading-snug">
+                {title}
+              </h3>
+              <Lock className="w-4 h-4 text-gray-400 flex-shrink-0 mt-1" />
             </div>
+
+            {/* Category Badge */}
             <span className="inline-block px-3 py-1 bg-gray-200 text-gray-600 text-xs font-medium rounded-full mb-3">
               {category}
             </span>
-            <p className="text-gray-500 leading-relaxed">{description}</p>
-            <div className="flex items-center gap-2 mt-4 text-gray-500 font-medium">
-              <span>Coming Soon</span>
+
+            {/* Description */}
+            <p className="text-sm sm:text-base text-gray-500 leading-relaxed mb-4">
+              {description}
+            </p>
+
+            {/* Coming Soon Label */}
+            <div className="flex items-center gap-2 text-gray-500 font-medium">
+              <span className="text-xs sm:text-sm">Coming Soon</span>
               <ChevronRight className="w-4 h-4" />
+            </div>
+
+            {/* Coming Soon Badge - Mobile positioned */}
+            <div className="mt-4 sm:hidden">
+              <div className="inline-block bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                Coming Soon
+              </div>
+            </div>
+
+            {/* Coming Soon Badge - Desktop positioned */}
+            <div className="hidden sm:flex absolute top-4 right-4">
+              <div className="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                Coming Soon
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop Badge - absolute positioned for desktop only */}
+          <div className="hidden sm:flex sm:absolute sm:top-4 sm:right-4">
+            <div className="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+              Coming Soon
             </div>
           </div>
         </div>
@@ -79,27 +106,39 @@ const ServiceCard = ({
       href={link}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative bg-white rounded-2xl shadow-lg border border-emerald-100 p-8 hover:shadow-2xl hover:border-emerald-300 transition-all duration-300 transform hover:-translate-y-1"
+      className="group bg-white rounded-2xl shadow-lg border border-emerald-100 p-6 sm:p-8 hover:shadow-2xl hover:border-emerald-300 transition-all duration-300 hover:-translate-y-1 active:translate-y-0"
     >
-      <div className="flex items-start gap-6">
+      <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
+        {/* Icon Container */}
         <div className="flex-shrink-0">
-          <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-            <Icon className="w-8 h-8 text-white" />
+          <div className="w-14 sm:w-16 h-14 sm:h-16 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            <Icon className="w-7 sm:w-8 h-7 sm:h-8 text-white" />
           </div>
         </div>
-        <div className="flex-1">
-          <div className="flex items-center gap-2 mb-2">
-            <h3 className="text-xl font-bold text-gray-900 group-hover:text-emerald-700 transition-colors">
+
+        {/* Content Container */}
+        <div className="flex-1 min-w-0">
+          {/* Header with Title and External Link Icon */}
+          <div className="flex items-start justify-between gap-2 mb-2 flex-wrap">
+            <h3 className="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-emerald-700 transition-colors leading-snug">
               {title}
             </h3>
-            <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-emerald-600 transition-colors" />
+            <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-emerald-600 transition-colors flex-shrink-0 mt-1" />
           </div>
+
+          {/* Category Badge */}
           <span className="inline-block px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-medium rounded-full mb-3">
             {category}
           </span>
-          <p className="text-gray-600 leading-relaxed">{description}</p>
-          <div className="flex items-center gap-2 mt-4 text-emerald-600 font-medium group-hover:gap-3 transition-all">
-            <span>Access Service</span>
+
+          {/* Description */}
+          <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-4">
+            {description}
+          </p>
+
+          {/* CTA */}
+          <div className="flex items-center gap-2 text-emerald-600 font-medium group-hover:gap-3 transition-all">
+            <span className="text-xs sm:text-sm">Access Service</span>
             <ChevronRight className="w-4 h-4" />
           </div>
         </div>
