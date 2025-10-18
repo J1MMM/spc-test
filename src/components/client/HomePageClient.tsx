@@ -138,135 +138,166 @@ export default function HomePageClient() {
         {/* eGov Integration Section */}
         <section
           id="services"
-          className="py-20 bg-gradient-to-b from-white to-emerald-50/30"
+          className="py-10 bg-gradient-to-b from-white to-emerald-50/30"
           aria-labelledby="services-heading"
         >
           <div className="max-w-7xl mx-auto px-4">
-            <div className="bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-2xl p-8 md:p-12 shadow-2xl">
-              <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-                <div className="flex-1 text-white">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="bg-white rounded-lg p-2">
-                      <Image
-                        src="/egov.svg"
-                        alt="eGov PH Logo - Electronic Government Philippines"
-                        width={128}
-                        height={128}
-                        priority
-                      />
-                    </div>
-                    <p className="text-emerald-100 text-sm">Powered by DICT</p>
+            <div className="bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-xl p-4 sm:p-6 shadow-lg">
+              {/* Mobile Layout */}
+              <div className="flex flex-col lg:hidden gap-4">
+                {/* Logo and Title - Always visible */}
+                <div className="flex items-center gap-3">
+                  <div className="bg-white rounded-lg p-1.5 flex-shrink-0">
+                    <Image
+                      src="/egov.svg"
+                      alt="eGov PH Logo - Electronic Government Philippines"
+                      width={48}
+                      height={48}
+                      priority
+                    />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4">eGov PH Services</h3>
-                  <p className="text-emerald-50 text-lg mb-6">
-                    Access integrated government services in one convenient
-                    platform. Complete transactions anytime, anywhere with our
-                    digital government partner.
-                  </p>
-                  <ul className="flex flex-wrap gap-4 mb-6" role="list">
-                    <li className="flex items-center gap-2 text-emerald-50">
-                      <div
-                        className="w-2 h-2 bg-emerald-300 rounded-full"
-                        aria-hidden="true"
-                      ></div>
-                      <span className="text-sm">One-Stop Shop</span>
-                    </li>
-                    <li className="flex items-center gap-2 text-emerald-50">
-                      <div
-                        className="w-2 h-2 bg-emerald-300 rounded-full"
-                        aria-hidden="true"
-                      ></div>
-                      <span className="text-sm">Secure Transactions</span>
-                    </li>
-                    <li className="flex items-center gap-2 text-emerald-50">
-                      <div
-                        className="w-2 h-2 bg-emerald-300 rounded-full"
-                        aria-hidden="true"
-                      ></div>
-                      <span className="text-sm">24/7 Access</span>
-                    </li>
-                  </ul>
-                  <nav
-                    className="flex flex-col sm:flex-row gap-3 mt-8"
-                    aria-label="eGov Platform Links"
-                  >
-                    <a
-                      href="https://e.gov.ph"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block bg-white text-emerald-700 px-8 py-3 rounded-lg font-semibold hover:bg-emerald-50 transition-all transform hover:scale-105 shadow-lg"
-                      aria-label="Visit eGov Website (opens in new tab)"
-                    >
-                      Visit eGov Website
-                    </a>
-                    <a
-                      href="https://play.google.com/store/apps/details?id=egov.app&hl=en_US"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-emerald-700 text-white px-6 py-2.5 rounded-lg hover:bg-emerald-800 transition-all flex items-center gap-3 justify-center"
-                      aria-label="Download eGov PH app on Google Play Store (opens in new tab)"
-                    >
-                      <svg
-                        className="w-6 h-6"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
-                      </svg>
-                      <div className="text-left">
-                        <div className="text-xs">GET IT ON</div>
-                        <div className="text-sm font-semibold -mt-1">
-                          Google Play
-                        </div>
-                      </div>
-                    </a>
-                    <a
-                      href="https://apps.apple.com/ph/app/egovph/id6447682225"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-emerald-700 text-white px-6 py-2.5 rounded-lg hover:bg-emerald-800 transition-all flex items-center gap-3 justify-center"
-                      aria-label="Download eGov PH app on Apple App Store (opens in new tab)"
-                    >
-                      <svg
-                        className="w-6 h-6"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d="M17.05,20.28C16.03,21.23 14.96,20.95 13.95,20.46C12.88,19.96 11.89,19.94 10.76,20.46C9.33,21.13 8.57,20.81 7.67,20.28C3.54,17.54 4.13,12.27 8.75,12.04C9.84,12.1 10.61,12.68 11.26,12.72C12.29,12.5 13.28,11.89 14.38,11.97C15.73,12.08 16.74,12.64 17.42,13.65C14.57,15.35 15.23,19.4 17.05,20.28M12.03,11.93C11.88,9.82 13.63,8.1 15.66,7.93C16,10.29 13.37,12.08 12.03,11.93Z" />
-                      </svg>
-                      <div className="text-left">
-                        <div className="text-xs">Download on the</div>
-                        <div className="text-sm font-semibold -mt-1">
-                          App Store
-                        </div>
-                      </div>
-                    </a>
-                    <a
-                      href="https://appgallery.huawei.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-emerald-700 text-white px-6 py-2.5 rounded-lg hover:bg-emerald-800 transition-all flex items-center gap-3 justify-center"
-                      aria-label="Download eGov PH app on Huawei AppGallery (opens in new tab)"
-                    >
-                      <svg
-                        className="w-6 h-6"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6M12,8A4,4 0 0,0 8,12A4,4 0 0,0 12,16A4,4 0 0,0 16,12A4,4 0 0,0 12,8Z" />
-                      </svg>
-                      <div className="text-left">
-                        <div className="text-xs">EXPLORE IT ON</div>
-                        <div className="text-sm font-semibold -mt-1">
-                          AppGallery
-                        </div>
-                      </div>
-                    </a>
-                  </nav>
+                  <div className="text-white flex-1">
+                    <h3 className="text-sm sm:text-base font-bold">
+                      eGov PH Services
+                    </h3>
+                    <p className="text-emerald-100 text-xs">Powered by DICT</p>
+                  </div>
                 </div>
+
+                {/* Description */}
+                <p className="text-white text-xs sm:text-sm leading-relaxed px-2">
+                  Access integrated government services in one platform.
+                  Complete transactions anytime, anywhere.
+                </p>
+
+                {/* Buttons - Full width on mobile */}
+                <nav
+                  className="flex flex-col sm:flex-row gap-2 w-full"
+                  aria-label="eGov Platform Links"
+                >
+                  <a
+                    href="https://e.gov.ph"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 bg-white text-emerald-700 px-3 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition-all hover:scale-105 text-xs sm:text-sm"
+                    aria-label="Visit eGov Website"
+                  >
+                    <span>Website</span>
+                  </a>
+
+                  <a
+                    href="https://play.google.com/store/apps/details?id=egov.app&hl=en_US"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-2 rounded-lg transition-all text-xs sm:text-sm font-medium"
+                    aria-label="Download on Google Play"
+                  >
+                    <svg
+                      className="w-4 h-4"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
+                    </svg>
+                    <span>Play</span>
+                  </a>
+
+                  <a
+                    href="https://apps.apple.com/ph/app/egovph/id6447682225"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-2 rounded-lg transition-all text-xs sm:text-sm font-medium"
+                    aria-label="Download on App Store"
+                  >
+                    <svg
+                      className="w-4 h-4"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M17.05,20.28C16.03,21.23 14.96,20.95 13.95,20.46C12.88,19.96 11.89,19.94 10.76,20.46C9.33,21.13 8.57,20.81 7.67,20.28C3.54,17.54 4.13,12.27 8.75,12.04C9.84,12.1 10.61,12.68 11.26,12.72C12.29,12.5 13.28,11.89 14.38,11.97C15.73,12.08 16.74,12.64 17.42,13.65C14.57,15.35 15.23,19.4 17.05,20.28M12.03,11.93C11.88,9.82 13.63,8.1 15.66,7.93C16,10.29 13.37,12.08 12.03,11.93Z" />
+                    </svg>
+                    <span>App</span>
+                  </a>
+                </nav>
+              </div>
+
+              {/* Desktop Layout - Hidden on mobile */}
+              <div className="hidden lg:flex items-center justify-between gap-6">
+                <div className="flex items-center gap-4 flex-shrink-0">
+                  <div className="bg-white rounded-lg p-2">
+                    <Image
+                      src="/egov.svg"
+                      alt="eGov PH Logo - Electronic Government Philippines"
+                      width={128}
+                      height={128}
+                      priority
+                    />
+                  </div>
+                  <div className="text-white">
+                    <h3 className="text-base font-bold">eGov PH Services</h3>
+                    <p className="text-emerald-100 text-xs">Powered by DICT</p>
+                  </div>
+                </div>
+
+                <div className="text-white flex-1 text-center md:text-left">
+                  <p className="text-sm leading-relaxed">
+                    Access integrated government services in one platform.
+                    Complete transactions anytime, anywhere.
+                  </p>
+                </div>
+
+                <nav
+                  className="flex flex-wrap gap-2 justify-end flex-shrink-0"
+                  aria-label="eGov Platform Links"
+                >
+                  <a
+                    href="https://e.gov.ph"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-white text-emerald-700 px-4 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition-all hover:scale-105 text-sm"
+                    aria-label="Visit eGov Website"
+                  >
+                    <span>Website</span>
+                  </a>
+
+                  <a
+                    href="https://play.google.com/store/apps/details?id=egov.app&hl=en_US"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-2 rounded-lg transition-all text-sm font-medium"
+                    aria-label="Download on Google Play"
+                  >
+                    <svg
+                      className="w-4 h-4"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
+                    </svg>
+                    <span className="hidden sm:inline text-xs">Play</span>
+                  </a>
+
+                  <a
+                    href="https://apps.apple.com/ph/app/egovph/id6447682225"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-2 rounded-lg transition-all text-sm font-medium"
+                    aria-label="Download on App Store"
+                  >
+                    <svg
+                      className="w-4 h-4"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M17.05,20.28C16.03,21.23 14.96,20.95 13.95,20.46C12.88,19.96 11.89,19.94 10.76,20.46C9.33,21.13 8.57,20.81 7.67,20.28C3.54,17.54 4.13,12.27 8.75,12.04C9.84,12.1 10.61,12.68 11.26,12.72C12.29,12.5 13.28,11.89 14.38,11.97C15.73,12.08 16.74,12.64 17.42,13.65C14.57,15.35 15.23,19.4 17.05,20.28M12.03,11.93C11.88,9.82 13.63,8.1 15.66,7.93C16,10.29 13.37,12.08 12.03,11.93Z" />
+                    </svg>
+                    <span className="hidden sm:inline text-xs">App</span>
+                  </a>
+                </nav>
               </div>
             </div>
 
