@@ -1,5 +1,5 @@
 "use client";
-import { MapPin } from "lucide-react";
+import { ArrowRight, Layers, MapPin } from "lucide-react";
 
 import HomeCarousel from "@/components/home/HomeCarousel";
 import DateTime from "@/components/home/DateTime";
@@ -12,6 +12,7 @@ import Image from "next/image";
 import ServiceCard from "@/components/home/ServiceCard";
 import { servicesData } from "@/data/service";
 import StructuredData from "@/components/StructuredData";
+import Link from "next/link";
 
 // const ordinances = [
 //   {
@@ -275,7 +276,7 @@ export default function HomePageClient() {
                 id="services-heading"
                 className="text-2xl font-bold text-gray-800 mb-6 text-center"
               >
-                Available eGov Services
+                Available Services
               </h3>
               <div
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
@@ -284,12 +285,36 @@ export default function HomePageClient() {
                 {servicesData.map((service, index) => (
                   <div key={index} role="listitem">
                     <ServiceCard
+                      link={service.link}
                       icon={service.icon}
                       title={service.title}
                       description={service.description}
                     />
                   </div>
                 ))}
+
+                <Link
+                  href="/services"
+                  className="group bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-6  
+                 transition-all transform hover:-translate-y-1 h-full cursor-pointer flex flex-col border-2 border-emerald-200"
+                >
+                  <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center mb-4">
+                    <Layers className="w-6 h-6 text-emerald-600 group-hover:text-emerald-700 transition-colors" />
+                  </div>
+
+                  <h4 className="text-lg font-semibold text-gray-800 mb-2 group-hover:text-emerald-700 transition-colors">
+                    More Services
+                  </h4>
+
+                  <p className="text-gray-600 text-sm mb-6 flex-grow">
+                    Discover additional services available to you.
+                  </p>
+
+                  <div className="flex items-center gap-2 text-emerald-600 font-medium text-sm mt-auto pt-3 border-t border-gray-100 group-hover:text-emerald-700 transition-all">
+                    Explore
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </Link>
               </div>
             </div>
           </div>
