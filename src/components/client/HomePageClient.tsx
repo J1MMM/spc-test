@@ -1,5 +1,5 @@
 "use client";
-import { ArrowRight, Layers, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Layers, MapPin, Merge } from "lucide-react";
 
 import HomeCarousel from "@/components/home/HomeCarousel";
 import DateTime from "@/components/home/DateTime";
@@ -13,6 +13,7 @@ import ServiceCard from "@/components/home/ServiceCard";
 import { servicesData } from "@/data/service";
 import StructuredData from "@/components/StructuredData";
 import Link from "next/link";
+import MergedInfoCard from "../home/MergeInfoCard";
 
 // const ordinances = [
 //   {
@@ -85,7 +86,7 @@ export default function HomePageClient() {
         </section>
 
         {/* Quick Info with ARIA labels */}
-        <section className="py-6 px-4" aria-label="Quick Information">
+        {/* <section className="py-6 px-4" aria-label="Quick Information">
           <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-6">
             <DateTime />
             <div className="bg-white/80 backdrop-blur-sm p-4 rounded-xl shadow-lg border border-white/20">
@@ -105,7 +106,9 @@ export default function HomePageClient() {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
+
+        <MergedInfoCard />
 
         {/* News Section with semantic HTML */}
         <section
@@ -162,6 +165,17 @@ export default function HomePageClient() {
                     </h3>
                     <p className="text-emerald-100 text-xs">Powered by DICT</p>
                   </div>
+
+                  <a
+                    href="https://e.gov.ph"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 bg-white text-emerald-700 px-4 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition-all hover:scale-105 text-xs sm:text-sm whitespace-nowrap"
+                    aria-label="Visit eGov Website (opens in new tab)"
+                  >
+                    <span>Website</span>
+                    <ArrowRight className="w-4 h-4 flex-shrink-0" />
+                  </a>
                 </div>
 
                 {/* Description */}
@@ -175,16 +189,6 @@ export default function HomePageClient() {
                   className="flex flex-col sm:flex-row gap-2 w-full"
                   aria-label="eGov Platform Links"
                 >
-                  <a
-                    href="https://e.gov.ph"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 bg-white text-emerald-700 px-3 py-2 rounded-lg font-semibold hover:bg-emerald-50 transition-all hover:scale-105 text-xs sm:text-sm"
-                    aria-label="Visit eGov Website"
-                  >
-                    <span>Website</span>
-                  </a>
-
                   <a
                     href="https://play.google.com/store/apps/details?id=egov.app&hl=en_US"
                     target="_blank"
