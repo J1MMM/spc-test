@@ -1,44 +1,33 @@
-import {
-  Building2,
-  MapPin,
-  Briefcase,
-  Globe2,
-  Plane,
-  Users,
-  Heart,
-  Home,
-  Smartphone,
-  AlertTriangle,
-  Rocket,
-  LucideIcon,
-  Receipt,
-  FileText,
-  IdCard,
-} from "lucide-react";
+import { LucideIcon, FileText, Landmark, Briefcase } from "lucide-react";
 
 interface Service {
   icon: LucideIcon;
   title: string;
   description: string;
+  link: string;
 }
 
 export const servicesData: Service[] = [
   {
+    icon: Landmark,
+    title: "Real Property Information System",
+    description:
+      "Calculate your taxes and view your property information - no account required.",
+    link: "https://realpropertytax.sanpablocity.gov.ph",
+  },
+  {
     icon: FileText,
-    title: "Business Permit and License Application (BPLS)",
+    title: "Business Permits & Licensing",
     description:
-      "An electronic Business Permit and Licensing System that allows taxpayers to file and pay application...",
+      "Apply for business permits, renewals, and licenses. Fast-track processing for new business registrations and renewals.",
+    link: "https://bplo.sanpablocity.gov.ph",
   },
-  {
-    icon: IdCard,
-    title: "Local Civil Registry",
-    description:
-      'Apply online to get a copy of your Birth Certificate ("Local Civil Registry Copy")',
-  },
-  {
-    icon: Receipt,
-    title: "Community Tax Certificate CTC / CEDULA",
-    description:
-      "Allows individuals and corporations to apply and pay online to secure Community Tax Certificate (CEDULA).",
-  },
+
+  // {
+  //   icon: Briefcase,
+  //   title: "E-Government Services",
+  //   description:
+  //     "Essentially providing the Filipino access to an online one-stop shop giving a variety of LGU System Automation.",
+  //   link: "https://elgu-city-of-san-pablo-laguna.e.gov.ph",
+  // },
 ];
