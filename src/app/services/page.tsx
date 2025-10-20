@@ -40,7 +40,10 @@ const ServiceCard = ({
 }: ServiceCardProps) => {
   if (!available) {
     return (
-      <div className="group bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl shadow-lg border border-gray-200 p-6 sm:p-8 cursor-not-allowed overflow-hidden opacity-75 hover:opacity-85 transition-opacity">
+      <div
+        id={title}
+        className="group bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl shadow-lg border border-gray-200 p-6 sm:p-8 cursor-not-allowed overflow-hidden opacity-75 hover:opacity-85 transition-opacity"
+      >
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
           {/* Icon Container */}
           <div className="flex-shrink-0">
@@ -89,6 +92,7 @@ const ServiceCard = ({
 
   return (
     <a
+      id={title}
       href={link}
       target="_blank"
       rel="noopener noreferrer"
