@@ -1,5 +1,11 @@
 export const carouselImages = [
   {
+    src:"https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/banners/carousel7.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJiYW5uZXJzL2Nhcm91c2VsNy5wbmciLCJpYXQiOjE3NjEwMzA0MTcsImV4cCI6MTc2MzYyMjQxN30.wh_WZObwgDEpBclmB7Ga4wm3QDeLu4_w-QFxCoYYh9U",
+    alt:"Join the Celebration: National Cooperative Month is Here!,",
+    title:"Join the Celebration: National Cooperative Month is Here!",
+    subtitle:"Empowering Communities through Cooperation this October 2025."
+  },
+  {
     src: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/banners/carousel6.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJiYW5uZXJzL2Nhcm91c2VsNi5wbmciLCJpYXQiOjE3NjA2Njc5NDUsImV4cCI6MTc2MzI1OTk0NX0.5bNF5z-eZRIL62hGoPo4NpKI9M67tmmo47ujWrfx6eE",
     alt: "San Pablo City's World Teachers' Day 2025 Greeting",
     title:"San Pablo City's World Teachers' Day 2025 Greeting",
@@ -24,10 +30,4 @@ export const carouselImages = [
     subtitle:
       "Guinness World Record: Most coconut seedlings planted in 15 minutes",
   },
-  // {
-  //   src: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/banners/carousel3.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJiYW5uZXJzL2Nhcm91c2VsMy5qcGciLCJpYXQiOjE3NTkyMDczNzAsImV4cCI6MTc2MTc5OTM3MH0.i7sewLdzPF0-l1MZe4THxoVefVH7AZaiOvzIvuS1_FA",
-  //   alt: "Mayor Najie B. Gapangada taking his oath of office before the people of San Pablo City",
-  //   title: "Committed to Serve",
-  //   subtitle: "Mayor Najie B. Gapangada during his oath-taking ceremony",
-  // },
 ];
