@@ -163,11 +163,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-emerald-700 pt-6 grid grid-cols-1 md:flex md:justify-between md:items-center gap-2 text-left">
-          <p className="text-emerald-200 text-sm">
+        <div className="border-t border-emerald-700 pt-6 grid grid-cols-1 flex justify-center md:flex md:justify-between md:items-center gap-2 text-left">
+          <p className="text-emerald-200 text-sm text-center">
             &copy; {new Date().getFullYear()} City Government of San Pablo City
           </p>
-          <div className="flex flex-row gap-4 md:gap-6 text-sm">
+          <div className="flex flex-row gap-4 md:gap-6 text-sm justify-center">
             <Link
               href="/privacy-policy"
               className="text-emerald-200 hover:text-primary-400 transition-colors"
