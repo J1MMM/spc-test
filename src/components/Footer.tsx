@@ -123,10 +123,10 @@ export default function Footer() {
               />
               <span className="ml-2 text-2xl font-bold">City of San Pablo</span>
             </div>
-            <p className="text-emerald-200 mb-4 text-sm leading-relaxed">
+            {/*      <p className="text-emerald-200 mb-4 text-sm leading-relaxed">
               Efficient, transparent, and people-first governance.
             </p>
-            <div className="flex space-x-4">
+     <div className="flex space-x-4">
               <SocialIcon>
                 <IconBrandFacebook className="w-6 h-6 text-white" />
               </SocialIcon>
@@ -136,7 +136,7 @@ export default function Footer() {
               <SocialIcon>
                 <IconBrandInstagram className="w-6 h-6 text-white" />
               </SocialIcon>
-            </div>
+            </div> */}
           </div>
 
           {/* Links Sections */}
@@ -163,12 +163,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-emerald-700 pt-6 grid grid-cols-1 md:flex md:justify-between md:items-center gap-4 text-left">
+        <div className="border-t border-emerald-700 pt-6 grid grid-cols-1 md:flex md:justify-between md:items-center gap-2 text-left">
           <p className="text-emerald-200 text-sm">
             &copy; {new Date().getFullYear()} City Government of San Pablo City
-            | All Rights Reserved
           </p>
-          <div className="flex flex-col md:flex-row gap-4 md:gap-6 text-sm">
+          <div className="flex flex-row gap-4 md:gap-6 text-sm">
             <Link
               href="/privacy-policy"
               className="text-emerald-200 hover:text-primary-400 transition-colors"
