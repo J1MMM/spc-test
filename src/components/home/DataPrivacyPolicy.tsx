@@ -7,7 +7,8 @@ export default function DataPrivacyPolicyPopup() {
   useEffect(() => {
     // Check if already accepted/rejected
     const accepted = localStorage.getItem("dataPolicyAccepted");
-    if (!accepted) setIsOpen(true);
+    // if (!accepted) setIsOpen(true);
+    setIsOpen(true);
   }, []);
 
   // Manage body scroll lock when modal is open
