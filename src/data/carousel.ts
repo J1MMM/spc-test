@@ -1,9 +1,9 @@
 export const carouselImages = [
     {
     src:"https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/media/banners/carousel8.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJtZWRpYS9iYW5uZXJzL2Nhcm91c2VsOC5wbmciLCJpYXQiOjE3NjE2OTk5MDQsImV4cCI6MTc2NDI5MTkwNH0.tjHnANe5jyWyA-X7RmVEoeWufPHmT_UBpcZv__QJgH0",
-    alt:"Join the Celebration: National Cooperative Month is Here!,",
-    title:"Join the Celebration: National Cooperative Month is Here!",
-    subtitle:"Empowering Communities through Cooperation this October 2025."
+    alt: "Happy Nurses' Week Celebration in San Pablo City",
+    title: "Happy Nurses' Week Celebration",
+    subtitle: "San Pablo City's 103rd Founding Anniversary and 68th Nurses' Week: October 19–25, 2025."
   },
   {
     src:"https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/media/banners/carousel7.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJtZWRpYS9iYW5uZXJzL2Nhcm91c2VsNy5wbmciLCJpYXQiOjE3NjE2OTk4NTYsImV4cCI6MTc2NDI5MTg1Nn0.Kmjva9BKPKZPw7iZXcLNf-mrWt5xhv9S8p2Lt9ZWswI",
