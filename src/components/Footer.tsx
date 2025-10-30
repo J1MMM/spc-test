@@ -1,11 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import {
-  IconBrandFacebook,
-  IconBrandInstagram,
-  IconBrandX,
-} from "@tabler/icons-react";
-
 type FooterLink = {
   href: string;
   label: string;

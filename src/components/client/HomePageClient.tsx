@@ -14,7 +14,6 @@ import { servicesData } from "@/data/service";
 import StructuredData from "@/components/StructuredData";
 import Link from "next/link";
 import MergedInfoCard from "../home/MergeInfoCard";
-import DataPrivacyPolicyPopup from "../home/DataPrivacyPolicy";
 
 // const ordinances = [
 //   {
