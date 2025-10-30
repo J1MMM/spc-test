@@ -4,7 +4,12 @@ import { usePathname } from "next/navigation";
 // Fix TS error for Tawk_API
 declare global {
   interface Window {
-    Tawk_API?: any;
+    Tawk_API?: {
+      hideWidget?: () => void;
+      showWidget?: () => void;
+      // other runtime properties are allowed but unknown to TypeScript
+      [key: string]: unknown;
+    };
   }
 }
 
@@ -73,7 +78,7 @@ export default function DataPrivacyPolicyPopup() {
       pathname === "/cookie-policy"
     )
       return;
-    let interval: any;
+    let interval: ReturnType<typeof setInterval>;
     if (isOpen || isRejected) {
       interval = setInterval(() => {
         if (window.Tawk_API && window.Tawk_API.hideWidget) {
