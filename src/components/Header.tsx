@@ -49,6 +49,7 @@ export default function Header() {
     { href: "/news", label: "News" },
     {
       label: "About Us",
+      href: "/about-us",
       hasDropdown: true,
       subItems: [
         { label: "City Government", href: "/about-us/city-government" },
@@ -85,27 +86,32 @@ export default function Header() {
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex gap-6 items-center" role="navigation">
           {navItems.map((item) => (
-            <div
-              key={item.label}
-              className="relative about-dropdown"
-            >
+            <div key={item.label} className="relative about-dropdown">
               {item.hasDropdown ? (
                 <div className="relative">
-                  <button
-                    type="button"
-                    className="flex items-center text-sm font-medium hover:text-primary-600 transition-colors text-gray-600"
-                    onClick={() =>
-                      setIsAboutDropdownOpen(!isAboutDropdownOpen)
-                    }
-                    onMouseEnter={() => setIsAboutDropdownOpen(true)}
-                  >
-                    {item.label}
-                    <ChevronDown
-                      className={`ml-1 h-4 w-4 transition-transform ${
-                        isAboutDropdownOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
+                  <div className="flex items-center">
+                    <Link
+                      href={item.href!}
+                      className="text-sm font-medium hover:text-primary-600 transition-colors text-gray-600"
+                      prefetch={false}
+                    >
+                      {item.label}
+                    </Link>
+                    <button
+                      type="button"
+                      className="ml-1 p-1 hover:text-primary-600 transition-colors text-gray-600"
+                      onClick={() =>
+                        setIsAboutDropdownOpen(!isAboutDropdownOpen)
+                      }
+                      onMouseEnter={() => setIsAboutDropdownOpen(true)}
+                    >
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform ${
+                          isAboutDropdownOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  </div>
 
                   {isAboutDropdownOpen && (
                     <div
@@ -169,18 +175,27 @@ export default function Header() {
             <div key={item.label}>
               {item.hasDropdown ? (
                 <div>
-                  <button
-                    type="button"
-                    className="flex items-center justify-between w-full text-sm lg:text-base font-medium text-gray-600 hover:text-primary-600 transition-colors py-2"
-                    onClick={toggleMobileAbout}
-                  >
-                    {item.label}
-                    <ChevronDown
-                      className={`h-4 w-4 transition-transform ${
-                        isMobileAboutOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
+                  <div className="flex items-center justify-between">
+                    <Link
+                      href={item.href!}
+                      className="flex-1 text-sm lg:text-base font-medium text-gray-600 hover:text-primary-600 transition-colors py-2"
+                      prefetch={false}
+                      onClick={toggleMenu}
+                    >
+                      {item.label}
+                    </Link>
+                    <button
+                      type="button"
+                      className="p-2 text-gray-600 hover:text-primary-600 transition-colors"
+                      onClick={toggleMobileAbout}
+                    >
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform ${
+                          isMobileAboutOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  </div>
 
                   {isMobileAboutOpen && (
                     <div className="pl-4 mt-2 space-y-2">

@@ -498,8 +498,19 @@ export default function CookiePolicy() {
                   <p className="text-sm text-emerald-700">
                     For comprehensive information about data protection, please
                     also review our
-                    <strong> Privacy Policy</strong> and{" "}
-                    <strong>Terms of Service</strong>.
+                    <strong>
+                      {" "}
+                      <a href="/privacy-policy" target="_blank">
+                        Privacy Policy
+                      </a>{" "}
+                    </strong>{" "}
+                    and{" "}
+                    <strong>
+                      <a href="/terms-of-service" target="_blank">
+                        Terms of Service
+                      </a>
+                    </strong>
+                    .
                   </p>
                 </div>
               </div>

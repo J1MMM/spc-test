@@ -180,13 +180,22 @@ export default function SanPabloServicesPage() {
       available: true,
     },
     {
+      icon: Droplet,
+      title: "San Pablo City Water District",
+      description:
+        "Providing potable, adequate and affordable water supply in the entire city while remaining to be self reliant and financially viable water district.",
+      link: "https://www.spcwd.org.ph",
+      category: "Utilities",
+      available: true,
+    },
+    {
       icon: VenusAndMars,
       title: "Gender and Development",
       description:
         "Access to credit, savings, insurance, and other financial products and services among unserved and underserved low-income and marginalized women",
       link: "https://www.sanpablocitygad.com",
       category: "Health & Welfare",
-      available: true,
+      available: false,
     },
     {
       icon: Users,
@@ -265,15 +274,6 @@ export default function SanPabloServicesPage() {
       title: "Electrical Services",
       description:
         "Electric service applications, billing inquiries, and power outage reporting.",
-      link: "#",
-      category: "Utilities",
-      available: false,
-    },
-    {
-      icon: Droplet,
-      title: "Water Services",
-      description:
-        "Water connection applications, billing services, and water quality monitoring.",
       link: "#",
       category: "Utilities",
       available: false,
