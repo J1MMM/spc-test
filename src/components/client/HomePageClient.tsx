@@ -356,8 +356,6 @@ export default function HomePageClient() {
           </div>
         </section>
       </div>
-
-      <DataPrivacyPolicyPopup />
     </>
   );
 }
