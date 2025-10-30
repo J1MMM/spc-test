@@ -1,6 +1,6 @@
 export const carouselImages = [
   {
-    src:"https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/media/banners/carousel9.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJtZWRpYS9iYW5uZXJzL2Nhcm91c2VsOS5wbmciLCJpYXQiOjE3NjE3OTQxNTAsImV4cCI6MTc2NDM4NjE1MH0.Nr3Rt5NY_gXwo2oWSxdjl1powGo3KAd-NCz2EIVrIrw",
+    src:"https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/media/banners/carousel9.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJtZWRpYS9iYW5uZXJzL2Nhcm91c2VsOS5wbmciLCJpYXQiOjE3NjE4MTI0MjcsImV4cCI6MTc2MjQxNzIyN30.37JJTgKSx2Z0tR5zBDpUbvXpmwD-zxnSK9bz0chOUrk",
     alt: "Undas 2025 Commemoration Banner with candles and flowers",
     title: "Undas 2025",
     subtitle: "A time of remembrance and solidarity from the City Government of San Pablo."
