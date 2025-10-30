@@ -1,51 +1,162 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
+// Fix TS error for Tawk_API
+declare global {
+  interface Window {
+    Tawk_API?: any;
+  }
+}
 
 export default function DataPrivacyPolicyPopup() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [isRejected, setIsRejected] = useState(false);
 
   useEffect(() => {
-    // Check if already accepted/rejected
+    // Always show popup if not accepted, even if rejected previously—but never on /privacy-policy
+    if (
+      pathname === "/privacy-policy" ||
+      pathname === "/terms-of-service" ||
+      pathname === "/cookie-policy"
+    ) {
+      setIsOpen(false);
+      setIsRejected(false);
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.width = "";
+      document.body.style.overflow = "";
+      return;
+    }
     const accepted = localStorage.getItem("dataPolicyAccepted");
-    // if (!accepted) setIsOpen(true);
-    setIsOpen(true);
-  }, []);
+    if (accepted === "true") {
+      setIsOpen(false);
+      setIsRejected(false);
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.width = "";
+      document.body.style.overflow = "";
+    } else {
+      setIsOpen(true);
+      setIsRejected(false);
+    }
+  }, [pathname]);
 
-  // Manage body scroll lock when modal is open
   useEffect(() => {
-    if (isOpen) {
+    if (
+      pathname === "/privacy-policy" ||
+      pathname === "/terms-of-service" ||
+      pathname === "/cookie-policy"
+    )
+      return;
+    if (isOpen || isRejected) {
       const scrollY = window.scrollY;
       document.body.style.position = "fixed";
       document.body.style.top = `-${scrollY}px`;
       document.body.style.width = "100%";
+      document.body.style.overflow = "hidden";
       return () => {
         const y = document.body.style.top;
         document.body.style.position = "";
         document.body.style.top = "";
         document.body.style.width = "";
+        document.body.style.overflow = "";
         window.scrollTo(0, parseInt(y || "0") * -1);
       };
     }
-  }, [isOpen]);
+  }, [isOpen, isRejected, pathname]);
+
+  useEffect(() => {
+    if (
+      pathname === "/privacy-policy" ||
+      pathname === "/terms-of-service" ||
+      pathname === "/cookie-policy"
+    )
+      return;
+    let interval: any;
+    if (isOpen || isRejected) {
+      interval = setInterval(() => {
+        if (window.Tawk_API && window.Tawk_API.hideWidget) {
+          window.Tawk_API.hideWidget();
+        }
+      }, 300);
+    } else if (
+      !isOpen &&
+      !isRejected &&
+      window.Tawk_API &&
+      window.Tawk_API.showWidget
+    ) {
+      window.Tawk_API.showWidget();
+    }
+    return () => clearInterval(interval);
+  }, [isOpen, isRejected, pathname]);
+
+  // On pathname change, if on /privacy-policy, always restore scroll instantly.
+  useEffect(() => {
+    if (
+      pathname === "/privacy-policy" ||
+      pathname === "/terms-of-service" ||
+      pathname === "/cookie-policy"
+    ) {
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.width = "";
+      document.body.style.overflow = "";
+    }
+  }, [pathname]);
 
   const handleAcceptAll = () => {
+    if (
+      pathname === "/privacy-policy" ||
+      pathname === "/terms-of-service" ||
+      pathname === "/cookie-policy"
+    )
+      return;
     localStorage.setItem("dataPolicyAccepted", "true");
     setIsOpen(false);
+    setIsRejected(false);
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.width = "";
+    document.body.style.overflow = "";
   };
 
   const handleRejectAll = () => {
+    if (
+      pathname === "/privacy-policy" ||
+      pathname === "/terms-of-service" ||
+      pathname === "/cookie-policy"
+    )
+      return;
     localStorage.setItem("dataPolicyAccepted", "false");
     setIsOpen(false);
+    setIsRejected(true); // show only overlay, block everything else
   };
 
-  if (!isOpen) return null;
+  // Only after all hooks, conditionally render nothing on /privacy-policy
+  if (
+    pathname === "/privacy-policy" ||
+    pathname === "/terms-of-service" ||
+    pathname === "/cookie-policy"
+  ) {
+    return null;
+  }
 
+  // Just show overlay and disable page after rejection, no modal
+  if (isRejected) {
+    return (
+      <div
+        className="fixed inset-0 z-[9998] bg-black/60 select-none"
+        aria-hidden="true"
+      />
+    );
+  }
+  if (!isOpen) return null;
   return (
     <>
-      {/* Background overlay */}
-      <div className="fixed inset-0 z-[9998] bg-black/30" />
-
-      {/* Popup container */}
+      {/* Strong page lock overlay WHILE modal open, blocks all pointer events except modal */}
+      <div className="fixed inset-0 z-[9998] bg-black/60 select-none" />
+      {/* Popup container - highest z, fully clickable */}
       <div className="fixed bottom-0 left-0 right-0 z-[9999] bg-white shadow-[0_-8px_20px_rgba(0,0,0,0.25)]">
         <div className="p-6 w-full">
           <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center gap-6">
@@ -68,7 +179,6 @@ export default function DataPrivacyPolicyPopup() {
                 </a>
               </p>
             </div>
-
             {/* Buttons */}
             <div className="flex gap-3 md:flex-shrink-0">
               <button
