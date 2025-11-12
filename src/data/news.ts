@@ -70,12 +70,12 @@ Sa kabuuan, umabot sa **₱3.5M** ang naipagkaloob na *medical at burial assista
   `,
   },
   {
-    id: "pansamantalang-pamamahinga-ng-sampaloc-lake",
+    id: "sampaloc-lake-rest-2025",
     title: "Sampaloc Lake to Undergo Temporary Rest Period",
     date: "09-30-2025",
     category: "Environment",
     imageUrl:
-      "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/media/articles/1762844371996-iihcvho7pil.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJtZWRpYS9hcnRpY2xlcy8xNzYyODQ0MzcxOTk2LWlpaGN2aG83cGlsLmpwZyIsImlhdCI6MTc2Mjg0NDM3NSwiZXhwIjoxNzk0MzgwMzc1fQ.d6Ngu_NWbjivOC--8k-zongNMPWnhpyRnbhA9My-8nc",
+      "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/news-and-articles/sampaloc.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJuZXdzLWFuZC1hcnRpY2xlcy9zYW1wYWxvYy5qcGciLCJpYXQiOjE3NTkyODcxNTYsImV4cCI6MTc2MTg3OTE1Nn0.SBJk1aibZ4wYzmPWq21q8u6CBobm3AA0J0hzrnPxjzc",
     excerpt:
       "Sampaloc Lake in San Pablo City will be closed from Oct. 1 to Nov. 15, 2025 for rehabilitation and safety measures.",
     content: `

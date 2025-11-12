@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { news } from "@/data/news";
 import Link from "next/link";
-import Image from "next/image"
+import Image from "next/image";
 import { Markdown } from "@/components/Markdown";
 // Generate static parameters for dynamic routes
 export async function generateStaticParams() {
@@ -10,8 +10,12 @@ export async function generateStaticParams() {
     id: item.id,
   }));
 }
-export default function NewsArticlePage({ params }: { params: { id: string } }) {
-  const article = news.find((item) => item.id === params.id);
+export default function NewsArticlePage({
+  params,
+}: {
+  params: { id: string };
+}) {
+  const article = news.find((item) => item.id === params?.id);
   if (!article) {
     notFound();
   }
