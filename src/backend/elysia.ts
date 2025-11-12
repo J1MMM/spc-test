@@ -1,5 +1,6 @@
 import { Elysia } from 'elysia'
 import { cors } from '@elysiajs/cors'
+import { jwt } from '@elysiajs/jwt'
 import { staticPlugin } from '@elysiajs/static'
 import { categoryRoutes } from '@/backend/routes/categories'
 import { articleRoutes } from '@/backend/routes/articles'
@@ -12,6 +13,10 @@ export const app = new Elysia()
   .use(cors({
     origin: process.env.NEXT_PUBLIC_FRONTEND_URL|| 'http://localhost:3000',
     credentials: true
+  }))
+  .use(jwt({
+    name: 'jwt',
+    secret: process.env.JWT_SECRET || 'super-secret-jwt-key'
   }))
   .onError(({ code, error, set, path }) => {
     console.error('Global error:', { code, path, error })
