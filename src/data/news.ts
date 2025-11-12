@@ -1,11 +1,11 @@
 interface NewsInterace {
-  id: string
-  title: string
-  date: string
-  category: string
-  imageUrl: string
-  excerpt: string
-  content: string
+  id: string;
+  title: string;
+  date: string;
+  category: string;
+  imageUrl: string;
+  excerpt: string;
+  content: string;
 }
 
 export const news: NewsInterace[] = [
@@ -14,8 +14,10 @@ export const news: NewsInterace[] = [
     title: "Mayor Najie, Nagpasalamat sa mga kawani at San Pableño",
     date: "09-15-2025",
     category: "Governance",
-    imageUrl: "https://webapi.sanpablocitygov.org/storage/publications/uCyA0HVbnlSmVCg2octadgj8hJliaM2MbKeGJ20Q.jpg",
-    excerpt: "Pinasalamatan ni Mayor Najie Gapangada Jr. ang mga kawani ng Lokal na Pamahalaan ng San Pablo sa kanilang mabilis, episyente, at may ngiting paglilingkod sa mga mamamayan.",
+    imageUrl:
+      "https://webapi.sanpablocitygov.org/storage/publications/uCyA0HVbnlSmVCg2octadgj8hJliaM2MbKeGJ20Q.jpg",
+    excerpt:
+      "Pinasalamatan ni Mayor Najie Gapangada Jr. ang mga kawani ng Lokal na Pamahalaan ng San Pablo sa kanilang mabilis, episyente, at may ngiting paglilingkod sa mga mamamayan.",
     content: `
 
 Pinasalamatan ni **Mayor Najie Gapangada Jr.** ang mga kawani ng Lokal na Pamahalaan ng San Pablo sa kanilang mabilis, episyente, at may ngiting paglilingkod sa mga mamamayan.  
@@ -32,14 +34,16 @@ Kasabay nito, ipinaabot ng Punong Lungsod ang kanyang pasasalamat sa lahat ng na
 Tinawag niya silang mga *tunay na bayani* — gumawa ng hakbang upang buhayin ang industriya ng niyog sa lungsod, na magbubukas ng mas maraming **oportunidad at kabuhayan** para sa mga susunod na henerasyon.
     `,
   },
-{
-  id: "35m-aid-2025",
-  title: "P3.5M Aid, 619 San Pableños Assisted",
-  date: "09-08-2025",
-  category: "Financial Aid",
-  imageUrl: "https://webapi.sanpablocitygov.org/storage/publications/pF9KOvZxYR4laStGyf46P9c0GIwmGug0rHqjn5SA.jpg",
-  excerpt: "619 San Pableños nakatanggap ng mahigit ₱3.5M na medical, burial, at equipment assistance mula Hulyo–Agosto 2025 sa ilalim ng programa ni Mayor Najie B. Gapangada, Jr.",
-  content: `
+  {
+    id: "35m-aid-2025",
+    title: "P3.5M Aid, 619 San Pableños Assisted",
+    date: "09-08-2025",
+    category: "Financial Aid",
+    imageUrl:
+      "https://webapi.sanpablocitygov.org/storage/publications/pF9KOvZxYR4laStGyf46P9c0GIwmGug0rHqjn5SA.jpg",
+    excerpt:
+      "619 San Pableños nakatanggap ng mahigit ₱3.5M na medical, burial, at equipment assistance mula Hulyo–Agosto 2025 sa ilalim ng programa ni Mayor Najie B. Gapangada, Jr.",
+    content: `
 Patuloy ang paghahatid ng serbisyong pangkalusugan at pinansyal na tulong ng Pamahalaang Lungsod sa ilalim ng **Comprehensive Indigency Assistance Program** sa pamumuno ni Mayor Najie B. Gapangada, Jr.  
 
 Sa kabuuan, umabot sa **₱3.5M** ang naipagkaloob na *medical at burial assistance* sa **619 residente** ng lungsod mula **Hulyo–Agosto 2025**.
@@ -64,14 +68,16 @@ Sa kabuuan, umabot sa **₱3.5M** ang naipagkaloob na *medical at burial assista
 ## Pahayag ni Mayor Najie
 > “Ang pagpapatupad ng programang ito ay bahagi ng aking pangako na matiyak ang maayos na serbisyong pangkalusugan at sapat na tulong para sa bawat San Pableño, lalo na sa oras ng pangangailangan.”  
   `,
-},
+  },
   {
-    id: "sampaloc-lake-rest-2025",
+    id: "pansamantalang-pamamahinga-ng-sampaloc-lake",
     title: "Sampaloc Lake to Undergo Temporary Rest Period",
     date: "09-30-2025",
     category: "Environment",
-    imageUrl: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/news-and-articles/sampaloc.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJuZXdzLWFuZC1hcnRpY2xlcy9zYW1wYWxvYy5qcGciLCJpYXQiOjE3NTkyODcxNTYsImV4cCI6MTc2MTg3OTE1Nn0.SBJk1aibZ4wYzmPWq21q8u6CBobm3AA0J0hzrnPxjzc",
-    excerpt: "Sampaloc Lake in San Pablo City will be closed from Oct. 1 to Nov. 15, 2025 for rehabilitation and safety measures.",
+    imageUrl:
+      "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/media/articles/1762844371996-iihcvho7pil.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJtZWRpYS9hcnRpY2xlcy8xNzYyODQ0MzcxOTk2LWlpaGN2aG83cGlsLmpwZyIsImlhdCI6MTc2Mjg0NDM3NSwiZXhwIjoxNzk0MzgwMzc1fQ.d6Ngu_NWbjivOC--8k-zongNMPWnhpyRnbhA9My-8nc",
+    excerpt:
+      "Sampaloc Lake in San Pablo City will be closed from Oct. 1 to Nov. 15, 2025 for rehabilitation and safety measures.",
     content: `
 # Pansamantalang Pamamahinga ng Sampaloc Lake 🌊
 
@@ -109,8 +115,10 @@ Hinihiling ng DPWH at Pamahalaang Lungsod ang **kooperasyon ng lahat** upang mag
     title: "Government Services to Reach Barangays via UGNAYANG NBG",
     date: "09-13-2025",
     category: "Governance",
-    imageUrl: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/banners/carousel4.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJiYW5uZXJzL2Nhcm91c2VsNC5qcGciLCJpYXQiOjE3NTkyMDc0NjIsImV4cCI6MTc2MTc5OTQ2Mn0.X94fQEbi1ckyWv2aib91tbi-OG7OBT809uP10bkxJFI",
-    excerpt: "Mayor Najie B. Gapangada Jr. launches 'UGNAYANG NBG' to bring government services closer to barangays.",
+    imageUrl:
+      "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/banners/carousel4.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJiYW5uZXJzL2Nhcm91c2VsNC5qcGciLCJpYXQiOjE3NTkyMDc0NjIsImV4cCI6MTc2MTc5OTQ2Mn0.X94fQEbi1ckyWv2aib91tbi-OG7OBT809uP10bkxJFI",
+    excerpt:
+      "Mayor Najie B. Gapangada Jr. launches 'UGNAYANG NBG' to bring government services closer to barangays.",
     content: `
 # Serbisyong Gobyerno sa Barangay 🏛️
 
@@ -142,8 +150,10 @@ Ayon kay Mayor Najie:
     title: "100 Days of Service: Mayor Najie B. Gapangada's Leadership",
     date: "10-08-2025",
     category: "Governance",
-    imageUrl: "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/banners/carousel5.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJiYW5uZXJzL2Nhcm91c2VsNS5qcGciLCJpYXQiOjE3NTk5Mzg5MzgsImV4cCI6MTc2MjUzMDkzOH0.m7ihihHqt71KyZh4ZBHg90gVfVlsvCAlnFK2hhGUpxo",
-    excerpt: "Celebrating 100 days of dedicated service to the community under Mayor Najie B. Gapangada's leadership.",
+    imageUrl:
+      "https://hvalkmxibjgrwipfuvhw.supabase.co/storage/v1/object/sign/banners/carousel5.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82ZmJhMDhlNS0wNzlkLTRkZDAtYTY3Mi1iM2MzY2U3YjM5ZjgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJiYW5uZXJzL2Nhcm91c2VsNS5qcGciLCJpYXQiOjE3NTk5Mzg5MzgsImV4cCI6MTc2MjUzMDkzOH0.m7ihihHqt71KyZh4ZBHg90gVfVlsvCAlnFK2hhGUpxo",
+    excerpt:
+      "Celebrating 100 days of dedicated service to the community under Mayor Najie B. Gapangada's leadership.",
     content: `
     # 🏛️ State of the City Address (SOCA)
 
@@ -186,6 +196,6 @@ Ang **State of the City Address** ay magsisilbing pagkakataon upang **ipahayag n
 📍 **Inaanyayahan ang lahat** na tunghayan ang kanyang ulat at maging bahagi ng paglalakbay tungo sa isang **mas maunlad, maayos, at makataong pamahalaan.**
 
 ---
-`
-  }
+`,
+  },
 ];

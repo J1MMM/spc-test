@@ -7,15 +7,6 @@ const nextConfig = {
       "sanpablocity.gov.ph",
       "hvalkmxibjgrwipfuvhw.supabase.co", // ✅ add this
       "webapi.sanpablocitygov.org",
-      "og-image.jpg",
-      "twitter-image.jpg",
-      "logo.png",
-      "favicon.ico",
-      "apple-touch-icon.png",
-      "android-chrome-192x192.png",
-      "android-chrome-512x512.png",
-      "favicon-16x16.png",
-      "favicon-32x32.png",
     ],
   },
 
