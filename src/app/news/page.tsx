@@ -24,6 +24,7 @@ interface Article {
 
 // Helper: Format date string
 const formatDate = (dateString: string) => {
+  if (!dateString) return "Date not available";
   return new Date(dateString).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
@@ -42,9 +43,9 @@ export default function NewsPage() {
     fetchArticles({ page: 1, limit: 100 });
   }, [fetchArticles]);
 
-  // 5. Update state when data arrives (FIXED)
+  // 5. Update state when data arrives (CORRECTED)
   useEffect(() => {
-    // articlesResponse IS the array, or null.
+    // articlesResponse IS the array (or null), not an object with .data
     if (Array.isArray(articlesResponse)) {
       setArticles(articlesResponse as Article[]);
     }
