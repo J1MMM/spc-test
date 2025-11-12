@@ -1,32 +1,21 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
+// next.config.js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "www.sanpablocity.gov.ph",
-      },
-      {
-        protocol: "https",
-        hostname: "sanpablocity.gov.ph",
-      },
-      {
-        protocol: "https",
-        hostname: "hvalkmxibjgrwipfuvhw.supabase.co",
-      },
-      {
-        protocol: "https",
-        hostname: "webapi.sanpablocitygov.org",
-      },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "placehold.co",
-      },
+    domains: [
+      "www.sanpablocity.gov.ph",
+      "sanpablocity.gov.ph",
+      "hvalkmxibjgrwipfuvhw.supabase.co", // ✅ add this
+      "webapi.sanpablocitygov.org",
+      "og-image.jpg",
+      "twitter-image.jpg",
+      "logo.png",
+      "favicon.ico",
+      "apple-touch-icon.png",
+      "android-chrome-192x192.png",
+      "android-chrome-512x512.png",
+      "favicon-16x16.png",
+      "favicon-32x32.png",
     ],
   },
 
@@ -65,4 +54,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+module.exports = nextConfig;
