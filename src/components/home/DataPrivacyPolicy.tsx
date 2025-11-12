@@ -19,31 +19,37 @@ export default function DataPrivacyPolicyPopup() {
   const [isRejected, setIsRejected] = useState(false);
 
   useEffect(() => {
-    // Always show popup if not accepted, even if rejected previously—but never on /privacy-policy
+    // Always show popup if not accepted, even if rejected previously—but never on excluded routes
     if (
       pathname === "/privacy-policy" ||
       pathname === "/terms-of-service" ||
       pathname === "/cookie-policy"
     ) {
+      if (typeof window !== "undefined" && typeof document !== "undefined") {
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.width = "";
+        document.body.style.overflow = "";
+      }
       setIsOpen(false);
       setIsRejected(false);
-      document.body.style.position = "";
-      document.body.style.top = "";
-      document.body.style.width = "";
-      document.body.style.overflow = "";
       return;
     }
-    const accepted = localStorage.getItem("dataPolicyAccepted");
-    if (accepted === "true") {
-      setIsOpen(false);
-      setIsRejected(false);
-      document.body.style.position = "";
-      document.body.style.top = "";
-      document.body.style.width = "";
-      document.body.style.overflow = "";
-    } else {
-      setIsOpen(true);
-      setIsRejected(false);
+    if (typeof window !== "undefined") {
+      const accepted = window.localStorage.getItem("dataPolicyAccepted");
+      if (accepted === "true") {
+        setIsOpen(false);
+        setIsRejected(false);
+        if (typeof document !== "undefined") {
+          document.body.style.position = "";
+          document.body.style.top = "";
+          document.body.style.width = "";
+          document.body.style.overflow = "";
+        }
+      } else {
+        setIsOpen(true);
+        setIsRejected(false);
+      }
     }
   }, [pathname]);
 
@@ -55,19 +61,21 @@ export default function DataPrivacyPolicyPopup() {
     )
       return;
     if (isOpen || isRejected) {
-      const scrollY = window.scrollY;
-      document.body.style.position = "fixed";
-      document.body.style.top = `-${scrollY}px`;
-      document.body.style.width = "100%";
-      document.body.style.overflow = "hidden";
-      return () => {
-        const y = document.body.style.top;
-        document.body.style.position = "";
-        document.body.style.top = "";
-        document.body.style.width = "";
-        document.body.style.overflow = "";
-        window.scrollTo(0, parseInt(y || "0") * -1);
-      };
+      if (typeof window !== "undefined" && typeof document !== "undefined") {
+        const scrollY = window.scrollY;
+        document.body.style.position = "fixed";
+        document.body.style.top = `-${scrollY}px`;
+        document.body.style.width = "100%";
+        document.body.style.overflow = "hidden";
+        return () => {
+          const y = document.body.style.top;
+          document.body.style.position = "";
+          document.body.style.top = "";
+          document.body.style.width = "";
+          document.body.style.overflow = "";
+          window.scrollTo(0, parseInt(y || "0") * -1);
+        };
+      }
     }
   }, [isOpen, isRejected, pathname]);
 
@@ -80,12 +88,15 @@ export default function DataPrivacyPolicyPopup() {
       return;
     let interval: ReturnType<typeof setInterval>;
     if (isOpen || isRejected) {
-      interval = setInterval(() => {
-        if (window.Tawk_API && window.Tawk_API.hideWidget) {
-          window.Tawk_API.hideWidget();
-        }
-      }, 300);
+      if (typeof window !== "undefined") {
+        interval = setInterval(() => {
+          if (window.Tawk_API && window.Tawk_API.hideWidget) {
+            window.Tawk_API.hideWidget();
+          }
+        }, 300);
+      }
     } else if (
+      typeof window !== "undefined" &&
       !isOpen &&
       !isRejected &&
       window.Tawk_API &&
@@ -96,17 +107,19 @@ export default function DataPrivacyPolicyPopup() {
     return () => clearInterval(interval);
   }, [isOpen, isRejected, pathname]);
 
-  // On pathname change, if on /privacy-policy, always restore scroll instantly.
+  // On pathname change, if on excluded routes, always restore scroll instantly.
   useEffect(() => {
     if (
       pathname === "/privacy-policy" ||
       pathname === "/terms-of-service" ||
       pathname === "/cookie-policy"
     ) {
-      document.body.style.position = "";
-      document.body.style.top = "";
-      document.body.style.width = "";
-      document.body.style.overflow = "";
+      if (typeof document !== "undefined") {
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.width = "";
+        document.body.style.overflow = "";
+      }
     }
   }, [pathname]);
 
@@ -117,13 +130,15 @@ export default function DataPrivacyPolicyPopup() {
       pathname === "/cookie-policy"
     )
       return;
-    localStorage.setItem("dataPolicyAccepted", "true");
-    setIsOpen(false);
-    setIsRejected(false);
-    document.body.style.position = "";
-    document.body.style.top = "";
-    document.body.style.width = "";
-    document.body.style.overflow = "";
+    if (typeof window !== "undefined" && typeof document !== "undefined") {
+      window.localStorage.setItem("dataPolicyAccepted", "true");
+      setIsOpen(false);
+      setIsRejected(false);
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.width = "";
+      document.body.style.overflow = "";
+    }
   };
 
   const handleRejectAll = () => {
@@ -133,9 +148,11 @@ export default function DataPrivacyPolicyPopup() {
       pathname === "/cookie-policy"
     )
       return;
-    localStorage.setItem("dataPolicyAccepted", "false");
-    setIsOpen(false);
-    setIsRejected(true); // show only overlay, block everything else
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem("dataPolicyAccepted", "false");
+      setIsOpen(false);
+      setIsRejected(true); // show only overlay, block everything else
+    }
   };
 
   // Only after all hooks, conditionally render nothing on /privacy-policy
