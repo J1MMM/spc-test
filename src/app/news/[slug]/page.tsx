@@ -27,7 +27,8 @@ interface Article {
 
 export default function NewsArticlePage() {
   const params = useParams(); // 6. Get params
-  const slug = params.id as string;
+  // Use 'slug' to match the file name [slug]/page.tsx
+  const slug = params.slug as string; 
 
   // 7. Setup hook and state
   const { data: articleResponse, loading, error, execute: fetchArticle } = useGetArticleBySlug();
@@ -40,7 +41,7 @@ export default function NewsArticlePage() {
     }
   }, [slug, fetchArticle]);
 
-  // 9. Update state when data arrives (FIXED)
+  // 9. Update state when data arrives (CORRECTED)
   useEffect(() => {
     // articleResponse IS the object, or null.
     // Check if it's an object and not an array
