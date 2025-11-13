@@ -27,7 +27,13 @@ interface Article {
 
 export default function NewsArticlePage() {
   const params = useParams();
-  const slug = params.id as string; // Can be undefined on initial render
+  const slugParam = params.slug;
+  // Handle slug - Next.js already decodes URL params, just ensure it's a string
+  const slug = Array.isArray(slugParam)
+    ? slugParam[0]
+    : typeof slugParam === "string"
+    ? slugParam
+    : undefined;
 
   // 7. Setup hook and state
   const {
@@ -35,27 +41,93 @@ export default function NewsArticlePage() {
     loading,
     error,
     execute: fetchArticle,
+    reset,
   } = useGetArticleBySlug();
   const [article, setArticle] = useState<Article | null>(null);
   const [hasFetched, setHasFetched] = useState(false); // Flag to prevent re-fetching
+  const [currentSlug, setCurrentSlug] = useState<string | undefined>(slug);
+
+  // Reset state when slug changes
+  useEffect(() => {
+    if (slug && slug !== currentSlug) {
+      setCurrentSlug(slug);
+      setHasFetched(false);
+      setArticle(null);
+      reset();
+    }
+  }, [slug, currentSlug, reset]);
 
   // 8. Fetch article when slug is available
   useEffect(() => {
     // Only fetch if we have a slug and haven't tried to fetch yet
     if (slug && !hasFetched) {
+      console.log("Fetching article with slug:", slug);
       setHasFetched(true);
-      fetchArticle(slug);
+      fetchArticle(slug)
+        .then((response) => {
+          console.log("Fetch response:", response);
+        })
+        .catch((err) => {
+          console.error("Fetch error:", err);
+        });
     }
   }, [slug, hasFetched, fetchArticle]);
 
   // 9. Update state when data arrives
   useEffect(() => {
-    if (
-      typeof articleResponse === "object" &&
-      articleResponse !== null &&
-      !Array.isArray(articleResponse)
-    ) {
-      setArticle(articleResponse as Article);
+    console.log("Article response received:", articleResponse);
+    console.log("Type of articleResponse:", typeof articleResponse);
+    console.log("Is array?", Array.isArray(articleResponse));
+
+    if (articleResponse) {
+      let articleData = articleResponse;
+
+      // Handle case where response might be wrapped in { success: true, data: {...} }
+      if (
+        typeof articleResponse === "object" &&
+        articleResponse !== null &&
+        "data" in articleResponse &&
+        typeof (articleResponse as any).data === "object" &&
+        (articleResponse as any).data !== null
+      ) {
+        console.log("Response is wrapped, extracting data property");
+        articleData = (articleResponse as any).data;
+      }
+
+      console.log("Extracted articleData:", articleData);
+      console.log(
+        "Has article_id?",
+        articleData &&
+          typeof articleData === "object" &&
+          "article_id" in articleData
+      );
+
+      // articleResponse should be the data from the hook (response.data)
+      if (
+        typeof articleData === "object" &&
+        articleData !== null &&
+        !Array.isArray(articleData)
+      ) {
+        // Check if it has article_id to confirm it's an article
+        if ("article_id" in articleData) {
+          console.log("Setting article with data:", articleData);
+          setArticle(articleData as Article);
+        } else {
+          console.warn(
+            "Response is object but missing article_id. Keys:",
+            Object.keys(articleData)
+          );
+        }
+      } else {
+        console.warn(
+          "Response is not a valid article object. Type:",
+          typeof articleData,
+          "Is array:",
+          Array.isArray(articleData)
+        );
+      }
+    } else {
+      console.log("articleResponse is falsy:", articleResponse);
     }
   }, [articleResponse]);
 
@@ -77,13 +149,16 @@ export default function NewsArticlePage() {
   }
 
   // Handle errors after loading is complete
-  if (!loading && error) {
+  if (!loading && error && hasFetched) {
+    console.error("Error fetching article:", error);
     notFound(); // API call failed
   }
 
   // Handle "not found" after loading is complete
-  if (!loading && !error && hasFetched && !article) {
-    // We fetched, finished, had no error, but still no article.
+  // Only show not found if we've fetched, finished loading, no error, no articleResponse, and no article
+  if (!loading && !error && hasFetched && !articleResponse && !article) {
+    // We fetched, finished, had no error, but still no article data.
+    console.warn("Article not found for slug:", slug);
     notFound();
   }
 

@@ -61,15 +61,20 @@ export default function NewsCard({
 
         {/* Push button to bottom */}
         <div className="mt-auto">
-          <Link
-            href={{
-              pathname: `/news/${id}`,
-            }}
-            className="inline-flex items-center text-emerald-600 hover:text-emerald-800 font-semibold"
-          >
-            Read More
-            <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-          </Link>
+          {id && id.trim() !== "" ? (
+            <Link
+              href={`/news/${id}`}
+              className="inline-flex items-center text-emerald-600 hover:text-emerald-800 font-semibold"
+            >
+              Read More
+              <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          ) : (
+            <span className="inline-flex items-center text-gray-400 font-semibold cursor-not-allowed">
+              Read More
+              <ChevronRight className="w-4 h-4 ml-1" />
+            </span>
+          )}
         </div>
       </div>
     </article>
