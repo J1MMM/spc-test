@@ -194,12 +194,23 @@ export default function NewsArticlePage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="relative w-full h-96">
+                  <div className="relative w-full h-96 overflow-hidden rounded-t-2xl bg-gray-100 flex items-center justify-center">
+                    {/* Blurred background */}
+                    <Image
+                      src={imageSrc}
+                      alt=""
+                      fill
+                      className="object-cover blur-lg scale-110 opacity-40"
+                      priority
+                    />
+
+                    {/* Main image */}
                     <Image
                       src={imageSrc}
                       alt={article.title}
-                      fill
-                      className="object-cover rounded-t-2xl"
+                      className="object-contain max-h-full w-auto z-10 rounded-t-2xl"
+                      width={1200}
+                      height={600}
                       priority
                     />
                   </div>

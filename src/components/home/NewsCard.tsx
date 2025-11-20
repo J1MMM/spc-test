@@ -32,18 +32,29 @@ export default function NewsCard({
     <article className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group hover:scale-105 h-full flex flex-col">
       {/* Image */}
       <div className="relative overflow-hidden">
-        <Image
-          src={imgSrc}
-          alt={title || "News Image"}
-          className="w-full h-52 object-cover group-hover:scale-110 transition-transform duration-300"
-          width={500}
-          height={300}
-          onError={() =>
-            setImgSrc("https://placehold.co/500x300?text=No+Image")
-          }
-        />
-        <div className="absolute top-4 left-4">
-          <span className="inline-block bg-emerald-600 text-white text-sm font-semibold px-4 py-2 rounded-full shadow-lg">
+        <div className="relative w-full h-52 bg-gray-100 overflow-hidden">
+          {/* Blurred background */}
+          <Image
+            src={imgSrc}
+            alt=""
+            fill
+            className="object-cover blur-lg scale-110 opacity-40"
+          />
+
+          {/* Main image (portrait stays full) */}
+          <Image
+            src={imgSrc}
+            alt={title || "News Image"}
+            fill
+            className="object-contain z-10 transition-transform duration-300 group-hover:scale-110"
+            onError={() =>
+              setImgSrc("https://placehold.co/500x300?text=No+Image")
+            }
+          />
+        </div>
+
+        <div className="absolute top-2 left-2 z-99">
+          <span className="inline-block bg-emerald-600 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg">
             {category}
           </span>
         </div>

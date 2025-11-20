@@ -1,8 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Building2, Newspaper } from "lucide-react";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
+import { Building2, ChevronRight, Newspaper } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useGetArticles } from "@/hooks/useApi"; // 1. Import the hook
@@ -34,7 +39,12 @@ const formatDate = (dateString: string) => {
 
 export default function NewsPage() {
   // 3. Setup hook and state
-  const { data: articlesResponse, loading, error, execute: fetchArticles } = useGetArticles();
+  const {
+    data: articlesResponse,
+    loading,
+    error,
+    execute: fetchArticles,
+  } = useGetArticles();
   const [articles, setArticles] = useState<Article[]>([]);
 
   // 4. Fetch articles on mount
@@ -50,9 +60,9 @@ export default function NewsPage() {
       setArticles(articlesResponse as Article[]);
     }
   }, [articlesResponse]);
-  
+
   // 6. Handle loading state
-  const renderLoadingSkeleton = () => (
+  const renderLoadingSkeleton = () =>
     [...Array(6)].map((_, index) => (
       <Card key={index} className="bg-white shadow-md transition-shadow">
         <CardHeader>
@@ -77,8 +87,7 @@ export default function NewsPage() {
           <div className="bg-gray-200 h-5 w-24 rounded-full animate-pulse mt-2" />
         </CardHeader>
       </Card>
-    ))
-  );
+    ));
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-emerald-50/30">
@@ -89,11 +98,13 @@ export default function NewsPage() {
             <Building2 className="w-4 h-4 mr-2" />
             Local Updates
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold mb-6">News and Updates</h1>
+          <h1 className="text-5xl md:text-6xl font-bold mb-6">
+            News and Updates
+          </h1>
           <p className="text-xl text-emerald-100 max-w-3xl mx-auto">
-            From upcoming events and community projects to local stories that inspire —
-            here’s your hub for the latest updates that bring San Pableños together.
-            Stay connected, stay informed!
+            From upcoming events and community projects to local stories that
+            inspire — here’s your hub for the latest updates that bring San
+            Pableños together. Stay connected, stay informed!
           </p>
         </div>
       </section>
@@ -121,50 +132,63 @@ export default function NewsPage() {
                   "https://placehold.co/500x300?text=No+Image";
 
                 return (
-                  <Card
+                  <article
                     key={item.article_id}
-                    className="bg-white shadow-md hover:shadow-lg transition-shadow"
+                    className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group hover:scale-105 h-full flex flex-col"
                   >
-                    <CardHeader>
-                      <div className="flex justify-between items-center">
-                        <span className="inline-block bg-emerald-100 text-emerald-800 text-sm font-semibold px-3 py-1 rounded-full">
+                    {/* Image */}
+                    <div className="relative w-full h-52 bg-gray-100 overflow-hidden">
+                      {/* Blurred background */}
+                      <Image
+                        src={imageSrc}
+                        alt=""
+                        fill
+                        className="object-cover blur-lg scale-110 opacity-40"
+                      />
+
+                      {/* Main image */}
+                      <Image
+                        src={imageSrc}
+                        alt={item.title || "News Image"}
+                        fill
+                        className="object-contain z-10 transition-transform duration-300 group-hover:scale-110"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src =
+                            "https://placehold.co/500x300?text=No+Image";
+                        }}
+                      />
+
+                      {/* Category badge */}
+                      <div className="absolute top-2 left-2 z-10">
+                        <span className="inline-block bg-emerald-600 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
                           {item.category?.name || "Uncategorized"}
                         </span>
-                        <p className="text-sm text-gray-500">
-                          {formatDate(item.published_at)}
-                        </p>
                       </div>
-                      <CardTitle className="text-2xl font-semibold text-gray-900 mt-2">
-                        <div>
-                          <div className="relative rounded-xl w-full h-48 overflow-hidden">
-                            <Image
-                              src={imageSrc}
-                              alt={item.title || "News Image"}
-                              fill
-                              priority
-                              className="object-cover"
-                              onError={(e) => {
-                                (e.currentTarget as HTMLImageElement).src =
-                                  "https://placehold.co/500x300?text=No+Image";
-                              }}
-                            />
-                          </div>
-                          <div className="pt-4">{item.title}</div>
-                        </div>
-                      </CardTitle>
-                      <CardDescription className="text-gray-600">
-                        <div className="text-justify line-clamp-6">
-                          {item.excerpt}
-                        </div>
-                      </CardDescription>
-                      <Link
-                        href={`/news/${item.slug}`}
-                        className="text-emerald-600 hover:underline font-medium"
-                      >
-                        Read More
-                      </Link>
-                    </CardHeader>
-                  </Card>
+                    </div>
+
+                    {/* Content */}
+                    <div className="p-6 flex flex-col flex-grow">
+                      <time className="text-sm text-gray-500 mb-2">
+                        {formatDate(item.published_at)}
+                      </time>
+                      <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-emerald-600 transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-gray-600 mb-4 line-clamp-3">
+                        {item.excerpt}
+                      </p>
+
+                      <div className="mt-auto">
+                        <Link
+                          href={`/news/${item.slug}`}
+                          className="inline-flex items-center text-emerald-600 hover:text-emerald-800 font-semibold"
+                        >
+                          Read More
+                          <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
                 );
               })
             )}
