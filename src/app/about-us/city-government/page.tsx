@@ -128,17 +128,17 @@ const contacts: Contact[] = [
   {
     title: "Phone",
     icon: Phone,
-    lines: ["(049) 562-1234", "(049) 562-5678"],
+    lines: ["(049) 5210307", "(049) 5035783"],
   },
   {
     title: "Email",
     icon: Mail,
-    lines: ["info@sanpablocity.gov.ph", "mayor@sanpablocity.gov.ph"],
+    lines: ["info@sanpablocity.gov.ph"],
   },
   {
     title: "Office Hours",
     icon: Clock,
-    lines: ["Mon - Fri: 8:00 AM - 5:00 PM", "Sat: 8:00 AM - 12:00 PM"],
+    lines: ["Mon - Fri: 8:00 AM - 5:00 PM"],
   },
 ];
 

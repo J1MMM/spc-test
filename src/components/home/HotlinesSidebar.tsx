@@ -3,12 +3,16 @@ import { useState, useEffect } from "react";
 import { Phone, AlertCircle, Heart, Shield } from "lucide-react";
 
 const hotlines = [
-  { label: "Emergency Hotline", number: "911", icon: AlertCircle, urgent: true },
-  { label: "City Hall Main", number: "(049) 562-1234", icon: Phone },
-  { label: "Health Services", number: "(049) 562-5678", icon: Heart },
-  { label: "Public Safety", number: "(049) 562-9012", icon: Shield },
-  { label: "Fire Department", number: "(049) 562-4321", icon: Shield },
-  { label: "Police HQ", number: "(049) 562-8765", icon: Shield },
+  {
+    label: "CDRRMO - Emergency",
+    number: "0998 540 7171",
+    icon: AlertCircle,
+    urgent: true,
+  },
+
+  { label: "City Information Office", number: "(049) 5611483", icon: Phone },
+  { label: "City Admin's Office", number: "(049) 5210307", icon: Phone },
+  { label: "CDRRM Office", number: "(049) 800 0405", icon: Phone },
 ];
 
 export default function HotlinesSidebar() {
