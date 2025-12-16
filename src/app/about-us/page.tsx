@@ -51,6 +51,17 @@ export default function AboutUsPage() {
 
             <div className="bg-emerald-50 p-8 rounded-2xl">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">
+                Our Vision
+              </h3>
+              <blockquote className="text-lg text-gray-700 italic mb-6">
+                &quot;A walkable and progressive economic hub driven by
+                investment and tourism by year 2034 with God-loving, empowered,
+                educated, healthy and disciplined citizens proud of their
+                cultural heritage and natural wonders guided by inclusive
+                growth, sustainable development under a transparent, innovative
+                and accountable governance.&quot;
+              </blockquote>
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">
                 Our Mission
               </h3>
               <blockquote className="text-lg text-gray-700 italic mb-6">
@@ -62,18 +73,6 @@ export default function AboutUsPage() {
                 protect natural resources and ensure the well being and
                 prosperity of every constituent.&quot;
               </blockquote>
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">
-                Our Vision
-              </h3>
-              <blockquote className="text-lg text-gray-700 italic mb-6">
-                &quot;A walkable and progressive economic hub driven by
-                investment and tourism by year 2034 with God-loving, empowered,
-                educated, healthy and disciplined citizens proud of their
-                cultural heritage and natural wonders guided by inclusive
-                growth, sustainable development under a transparent, innovative
-                and accountable governance.&quot;
-              </blockquote>
-
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-emerald-600 rounded-full mt-2" />
